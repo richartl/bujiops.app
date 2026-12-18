@@ -117,7 +117,10 @@ h1 em,h2 em{font-style:normal;color:var(--am7)}
 nav{display:flex;justify-content:space-between;align-items:center;padding-block:18px;gap:16px}
 .marca{display:flex;align-items:center;gap:9px;font-weight:800;font-size:20px;letter-spacing:-.02em;color:#fff}
 .chispa{width:13px;height:13px;background:var(--am);border-radius:50% 50% 50% 3px;transform:rotate(-20deg);flex:none}
-.nav-sec{color:var(--claro);text-decoration:none;font-weight:600;font-size:15px}
+/* Área táctil de 24 px mínimo (WCAG 2.2, 2.5.8): el texto solo medía 23. El
+   margen negativo compensa el relleno para que el link no cambie de lugar. */
+.nav-sec{display:inline-flex;align-items:center;min-height:24px;padding:4px 6px;margin:-4px -6px;
+  color:var(--claro);text-decoration:none;font-weight:600;font-size:15px}
 
 /* ── Recorte de una captura larga ────────────────────────────────────────
    Se desvanece con el color del fondo que la rodea: en blanco sobre una
@@ -276,3 +279,10 @@ footer span:last-child{display:flex;flex-wrap:wrap;align-items:center;gap:0 7px}
   .planes{grid-template-columns:1fr}
   .temas{grid-template-columns:1fr}
 }
+
+/* ── 404 ────────────────────────────────────────────────────────────────────
+   Sólo lo que no existe en el resto: centrar el bloque en la pantalla y darle
+   al texto secundario el color mínimo sobre fondo oscuro. */
+.error-404{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-block:48px}
+.error-404 .marca{margin-bottom:28px}
+.error-404 .entrada{color:var(--claro)}
