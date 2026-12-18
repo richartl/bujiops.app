@@ -65,27 +65,48 @@ mayoría de los números; si alguno no abre la conversación, se prueba con él.
   en material público.
 - **El botón principal es "Crea tu taller gratis"**
   (→ `front.bujiops.app/registro`): el registro propio ya está abierto. WhatsApp
-  queda como acción secundaria ("O escríbenos por WhatsApp") y es por donde se
-  contrata, porque el cobro todavía se hace a mano.
+  queda como acción secundaria ("O escríbenos por WhatsApp"), por donde se
+  resuelven dudas. En 390 px el botón se repite en una barra fija que aparece
+  al bajar (CSS puro, `animation-timeline`; sin soporte queda visible siempre).
+  La página no promete pago con tarjeta ni dice cómo se cobra.
 - **Sin tipografía web.** El link llega por WhatsApp con datos móviles: una
   familia descargada cuesta entre 40 y 90 KB y un salto de texto al cargar,
   justo en los segundos que deciden si la persona se queda. La pila del sistema
   cuesta 0 KB.
-- **Imágenes WebP** y `loading="lazy"` debajo del pliegue. En el teléfono la
-  página **carga con ~385 KB** (medido el 2026-12-18 con Chromium a 390 px);
-  recorrerla entera son ~1.1 MB, que sólo se paga si alguien se queda a verla
-  toda. La cifra anterior, 182 KB, no contaba las tres capturas de rubros: llevan
-  `loading="lazy"`, pero quedan tan cerca del pliegue que el navegador las pide
-  de todos modos. Son ~230 KB que bajar es trabajo pendiente.
+- **Imágenes WebP**, `loading="lazy"` y bandas lejanas con
+  `content-visibility:auto`. Medido el 2026-12-18 con Chromium: a 390 px la
+  página **carga con ~266 KB** (HTML + CSS + el tablero móvil del héroe + las
+  pantallas del primer bloque); recorrerla entera son **~1,055 KB** a 390 y
+  **~1,170 KB** a 1280, que sólo se pagan si alguien se queda a verla toda.
+  Sin `content-visibility`, `loading="lazy"` solo no alcanza: Chromium pide lo
+  que queda a unos miles de píxeles del pliegue y la carga subía a ~373 KB.
+  Ojo: `contain-intrinsic-size` mide la caja de contenido, sin el relleno de la
+  banda; los `--ih` de `base.css` (por banda y por ancho) están medidos así y
+  mantienen bien puestas las anclas `#precios` y `#preguntas`. **Si cambia el
+  contenido de una banda, hay que volver a medirlos** (se nota porque el menú
+  aterriza corrido).
+- **De dónde salen las capturas.** Las de siempre (tablero, rubros, seguimiento
+  del cliente, finanzas) y las del refresh de 2026-12 (página propia del taller,
+  registro del cliente y su bandeja, cobranza, desempeño del equipo, «Mi
+  semana» y nómina) salen del producto corriendo: los bancos
+  `frontend/e2e/harness/vitrina-*` y `sitio-public` del repositorio
+  `bujia-platform`, con datos inventados de «Taller Santa Cecilia». Se
+  recortan con el marco (ventana o teléfono), nunca se editan ni se dibuja
+  encima. Cada una trae su versión móvil cuando existe; las anchas que no la
+  tienen (finanzas, nómina) se recortan en 390 px por columnas enteras o se
+  omiten (la nómina sólo se muestra en escritorio).
 - **La paleta y los contrastes son los del producto.** Quien entra por aquí tiene que
   aterrizar en el producto sin sentir que cambió de empresa. El mínimo del texto
   secundario **cambia con la superficie**: en fondo claro es `slate-500`, sobre
   `slate-900/950` es `slate-400`. El par se invierte y usar el mismo en las dos
   reprueba en una — ya pasó una vez aquí.
-- **Las bandas alternan de tono** (oscuro, claro, papel, oscuro…). La primera
-  versión era blanca de arriba abajo y por eso se veía sosa: sin contraste
-  tonal, el ojo no tiene dónde despertar.
-- **Las capturas van dentro de un marco de ventana.** Así dejan de leerse como
+- **Las bandas alternan de tono** y nunca se repite uno dos veces seguidas
+  (blanco y papel cuentan como el mismo): héroe claro → oscuro → papel →
+  oscuro → papel → oscuro → papel → oscuro → blanco → oscuro. La primera
+  versión era blanca de arriba abajo y por eso se veía sosa. La ventana del
+  tablero del héroe se monta sobre la primera banda oscura.
+- **Las capturas van dentro de un marco** (ventana o teléfono), recortadas por
+  el propio marco, sin desvanecidos que las nublen. Así dejan de leerse como
   una imagen pegada y se leen como una pantalla. Es el recurso más barato y el
   de más efecto de todos los que usa este mercado.
 - **Los precios salen del catálogo del producto**, no de la nada. Si cambian
@@ -98,7 +119,8 @@ node .github/revisar.mjs --externos         sin errores (skill `seo-vitrina`)
 axe (wcag2a, wcag2aa, wcag21aa, wcag22aa)   sin faltas, en 1280 y en 390
 desbordamiento horizontal                    ninguno
 ninguna imagen en blanco                     ni una
-peso al cargar en móvil                      ~385 KB hoy; que no suba sin motivo
+peso al cargar en móvil                      ~266 KB hoy (tope 385); que no suba sin motivo
+página entera                                ≤1.2 MB en 390 y en 1280
 ```
 
 Y la prueba que decide: **abre la página en el teléfono y no hagas scroll**. Si

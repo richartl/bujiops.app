@@ -31,7 +31,7 @@
 <meta name="twitter:title" content="Deja el cuaderno: tu taller en una sola pantalla">
 <meta name="twitter:description" content="Qué entró, qué se le está haciendo, qué refacción falta y cuánto va a costar. Y tu cliente lo ve desde su teléfono, sin llamarte. Controla las órdenes y reparaciones de tu taller: motos, bicis, costura, instrumentos, carpintería o celulares.">
 <meta name="twitter:image" content="https://bujiops.app/img/og.jpg">
-<meta name="theme-color" content="#020617">
+<meta name="theme-color" content="#ffffff">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23f59e0b'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -73,22 +73,21 @@
 </head>
 <body>
 
-<!-- ══ Héroe ══════════════════════════════════════════════════════════════ -->
-<header class="hero osc">
-  <div class="foto"><picture>
-    <!-- En el teléfono esta foto se pinta a 390 px y bajo un velo de 0.93: los
-         1600 px del escritorio serían 93 KB para algo que casi no se ve. -->
-    <source media="(max-width:640px)" srcset="img/taller-hero--movil.webp" width="760" height="427">
-    <img src="img/taller-hero.webp" alt="Un taller de instrumentos: el banco de trabajo, el tablero de herramientas y una guitarra en el soporte" width="1280" height="719" fetchpriority="high">
-  </picture></div>
-  <div class="velo"></div>
-  <div class="w"><nav>
-    <span class="marca"><span class="chispa"></span>BujiOps</span>
-    <a class="nav-sec" href="#precios">Precios</a>
-  </nav></div>
+<!-- ══ Héroe: claro, centrado, y la ventana del tablero debajo ═══════════════
+     La ventana se monta sobre la primera banda (oscura): así el héroe claro y
+     el recorrido oscuro quedan unidos por la misma pantalla. -->
+<header class="hero">
+  <div class="w">
+    <nav aria-label="Principal">
+      <a class="marca" href="#" aria-label="BujiOps, inicio"><span class="chispa"></span>BujiOps</a>
+      <div class="enlaces">
+        <a href="#funciones">Funciones</a>
+        <a href="#precios">Precios</a>
+        <a href="#preguntas">Preguntas</a>
+      </div>
+    </nav>
 
-  <div class="w reja">
-    <div>
+    <div class="portada">
       <span class="rotulo">Control de órdenes y reparaciones</span>
       <h1>Deja el cuaderno: tu taller, <em>en una sola pantalla</em>.</h1>
       <p class="entrada">Qué entró, qué se le está haciendo, qué refacción falta y
@@ -97,22 +96,23 @@
         <a class="btn" href="https://front.bujiops.app/registro">Crea tu taller gratis</a>
         <a class="btn2" href="https://wa.me/525618622447">O escríbenos por WhatsApp</a>
       </div>
-      <div class="pruebas">
-        <span><b></b>Sin tarjeta</span>
-        <span><b></b>La prueba no vence: se mide en trabajo, no en días</span>
-        <span><b></b>Si no te sirve, lo dejas</span>
-      </div>
+      <ul class="pruebas">
+        <li>Sin tarjeta</li>
+        <li>La prueba no vence: se mide en trabajo, no en días</li>
+        <li>Si no te sirve, lo dejas</li>
+      </ul>
     </div>
-    <div class="escena">
-      <div class="ventana">
-        <div class="barra">
-          <span class="luz" style="background:#f87171"></span>
-          <span class="luz" style="background:#fbbf24"></span>
-          <span class="luz" style="background:#34d399"></span>
-          <span class="titulo">Taller Santa Cecilia — Tablero</span>
-        </div>
-        <picture><source media="(max-width:640px)" srcset="img/real-tablero--bujia--movil.webp" width="900" height="1754">
-        <img src="img/real-tablero--bujia.webp" alt="El tablero del taller con cuatro columnas: Recibido, En proceso, Esperando pieza y Listo, cada una con su conteo, su total en dinero y la foto de cada instrumento" width="2000" height="921"></picture>
+
+    <div class="ventana v-osc vent-hero">
+      <div class="barra">
+        <span class="luces" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="titulo">Taller Santa Cecilia — Tablero</span>
+      </div>
+      <div class="recorte">
+        <picture>
+          <source media="(max-width:640px)" srcset="img/real-tablero--bujia--movil.webp" width="900" height="1754">
+          <img src="img/real-tablero--bujia.webp" alt="El tablero del taller con cuatro columnas: Recibido, En proceso, Esperando pieza y Listo, cada una con su conteo, su total en dinero y la foto de cada instrumento" width="2000" height="921" fetchpriority="high">
+        </picture>
       </div>
     </div>
   </div>
@@ -120,145 +120,270 @@
 
 <main>
 
-<!-- ══ Rubros ═════════════════════════════════════════════════════════════ -->
-<section class="banda" id="rubros">
+<!-- ══ Banda oscura · pasos 1 ════════════════════════════════════════════ -->
+<section class="banda osc recorrido primera">
+  <div class="w">
+
+    <article class="paso" id="funciones" aria-labelledby="p1">
+      <span class="num" aria-hidden="true">1</span>
+      <div class="txt">
+        <p class="kick">Recibir sin capturar</p>
+        <h2 id="p1">Tu cliente registra su equipo <em>antes de llegar</em>.</h2>
+        <p>Le mandas un link, o lo abre desde tu página. Pone sus datos y los de su
+          equipo en dos minutos. A ti te cae en una bandeja: lo revisas y lo
+          conviertes en orden, sin volver a capturar nada.</p>
+        <ul class="lista">
+          <li><b>Reconoce al que ya es cliente.</b></li>
+          <li><b>Puede registrar varios equipos</b> en la misma solicitud.</li>
+          <li><b>No se agenda nada solo</b>: tú revisas y le contestas.</li>
+        </ul>
+      </div>
+      <div class="media">
+        <div class="par-tel">
+          <figure>
+            <div class="tel"><div class="pant p-reg"><img loading="lazy" decoding="async" src="img/registro-movil.webp" alt="El formulario donde el cliente registra su equipo: «Son dos minutos. Al llegar al taller sólo confirmamos y empezamos»" width="600" height="1298"></div></div>
+            <figcaption>Lo llena tu cliente</figcaption>
+          </figure>
+          <figure>
+            <div class="tel"><div class="pant p-reg"><img loading="lazy" decoding="async" src="img/registro-bandeja-movil.webp" alt="La bandeja del taller con las solicitudes que llegaron: quién es, su equipo, una cotización estimada y el botón Revisar; una marcada «Ya es cliente»" width="600" height="1566"></div></div>
+            <figcaption>Te cae en tu bandeja</figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <article class="paso sub" aria-labelledby="p1b">
+      <div class="txt">
+        <h3 id="p1b">Y tu taller, <em>con su propia página</em>.</h3>
+        <p>Una dirección tuya —tu-taller.bujiops.app— con tus servicios y sus
+          precios, tus fotos, tu horario y cómo llegar. Dice sola si hoy estás
+          abierto. Y si vendes algo —un instrumento usado, una refacción—, lo
+          publicas ahí con foto y precio. No hay que saber de páginas web: la
+          llenas desde tu taller.</p>
+        <p class="nota">Los precios se muestran sólo en los servicios que tú elijas.</p>
+      </div>
+      <div class="media">
+        <div class="ventana solo-esc">
+          <div class="barra">
+            <span class="luces" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="titulo">tu-taller.bujiops.app</span>
+          </div>
+          <img loading="lazy" decoding="async" src="img/sitio-escritorio.webp" alt="La página propia del taller en escritorio: «Taller Santa Cecilia», botones de WhatsApp y Solicitar servicio, y «Hoy: Abierto 10:00 am – 7:00 pm»" width="1400" height="875">
+        </div>
+        <div class="tel solo-mov"><div class="pant p-sitio"><img loading="lazy" decoding="async" src="img/sitio-movil.webp" alt="La página propia del taller en el teléfono: «Taller Santa Cecilia», botones de WhatsApp y Solicitar servicio, y «Hoy: Abierto 10:00 am – 7:00 pm»" width="600" height="1298"></div></div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ══ Banda papel · paso 2 ══════════════════════════════════════════════ -->
+<section class="banda papel recorrido">
+  <div class="w">
+    <article class="paso inv" aria-labelledby="p2">
+      <span class="num" aria-hidden="true">2</span>
+      <div class="txt">
+        <p class="kick">El tablero</p>
+        <h2 id="p2">Sabes en qué va cada equipo, <em>sin preguntarle a nadie</em>.</h2>
+        <p>Recibido, en proceso, esperando pieza, listo. Cada orden con su foto, su
+          cliente y lo que lleva. Los estados los pones tú, con los nombres que usa
+          tu taller.</p>
+        <ul class="lista">
+          <li><b>La levanta cualquiera, desde el celular</b>: recepción, el técnico o
+            tú; con el cliente, la foto y lo que trae.</li>
+          <li><b>«Míos»</b>: un botón deja en pantalla sólo los equipos de los que
+            tú respondes.</li>
+          <li><b>Cualquiera mueve el equipo de columna</b> y deja nota.</li>
+        </ul>
+      </div>
+      <div class="media">
+        <div class="ventana v-osc">
+          <div class="barra">
+            <span class="luces" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="titulo">Taller Santa Cecilia — Tablero</span>
+          </div>
+          <div class="recorte r-tablero">
+            <img class="mov-der" loading="lazy" decoding="async" src="img/equipo.webp" alt="La barra del tablero con el buscador, el botón Míos activo y los filtros, encima de las columnas Recibido y En proceso con la foto, el cliente y el subtotal de cada orden" width="1400" height="1142">
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ══ Banda oscura · pasos 3 y 4 ════════════════════════════════════════ -->
+<section class="banda osc recorrido">
+  <div class="w">
+
+    <article class="paso" aria-labelledby="p3">
+      <span class="num" aria-hidden="true">3</span>
+      <div class="txt">
+        <p class="kick">Servicios y refacciones</p>
+        <h2 id="p3">Cada servicio y cada refacción, <em>con su precio</em>.</h2>
+        <p>Le vas agregando lo que lleva —una calibración, la pieza que hubo que
+          pedir— y el total se arma solo. El saldo lo ve el cliente en el mismo
+          link.</p>
+      </div>
+      <div class="media">
+        <div class="tel"><div class="pant p-refac"><img loading="lazy" decoding="async" src="img/tel-refacciones.webp" alt="Lo que ve el cliente en su teléfono, pestaña de refacciones: Potenciómetro, 1 pieza, aprobada, $400; el costo total del instrumento, $900; y su cuenta: ya pagó $500 y le faltan $1,300" width="1170" height="1680"></div></div>
+      </div>
+    </article>
+
+    <article class="paso inv" aria-labelledby="p4">
+      <span class="num" aria-hidden="true">4</span>
+      <div class="txt">
+        <p class="kick">Seguimiento</p>
+        <h2 id="p4">Tu cliente deja de llamar <em>para preguntar cómo va</em>.</h2>
+        <p>Le mandas un link por WhatsApp una vez. No instala nada, no se registra
+          y no tiene contraseña. Ve la última novedad, qué le están haciendo,
+          cuánto va costando y cuánto lleva pagado.</p>
+        <p>Con el nombre y el color de tu taller: <b>no ve nuestra marca, ve la
+          tuya.</b></p>
+      </div>
+      <div class="media">
+        <div class="tel"><div class="pant">
+          <img loading="lazy" decoding="async" src="img/tel-identidad.webp" alt="El seguimiento con el nombre del taller, el saludo «Hola, Luis» y el estado En reparación" width="1170" height="804">
+          <img loading="lazy" decoding="async" src="img/tel-historial.webp" alt="Debajo, el historial de la visita: pago recibido por transferencia de $500, ingreso al taller y diagnóstico inicial, cada uno con su fecha" width="1170" height="1275">
+        </div></div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ══ Banda papel · paso 5 (cobro y cuentas del mes) ════════════════════ -->
+<section class="banda papel recorrido">
+  <div class="w">
+
+    <article class="paso" aria-labelledby="p5">
+      <span class="num" aria-hidden="true">5</span>
+      <div class="txt">
+        <p class="kick">Cobro y cuentas</p>
+        <h2 id="p5">Ya no se discute <em>cuánto quedó a deber</em>.</h2>
+        <p>Cada abono queda con su fecha y su forma de pago.</p>
+        <h3>Quién te debe, <em>y desde cuándo</em>.</h3>
+        <p>Todo lo que te deben en una lista, esté el equipo en el taller o ya
+          entregado: cuánto, cuántos días lleva y si ya se pasó de la fecha en que
+          quedó de pagar. Un botón abre WhatsApp con el mensaje ya escrito —su
+          nombre, su equipo y su saldo—; tú sólo le das enviar.</p>
+      </div>
+      <div class="media">
+        <div class="ventana v-osc solo-esc">
+          <div class="barra">
+            <span class="luces" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="titulo">Cobranza pendiente</span>
+          </div>
+          <div class="recorte r-cobranza">
+            <img loading="lazy" decoding="async" src="img/cobranza-escritorio.webp" alt="Cobranza pendiente: total $5,500, con una tarjeta por cliente que muestra «Venció hace 12d», su saldo y el botón de WhatsApp" width="1200" height="1125">
+          </div>
+        </div>
+        <div class="tel solo-mov"><div class="pant p-cobranza"><img loading="lazy" decoding="async" src="img/cobranza-movil.webp" alt="Cobranza pendiente en el teléfono: total $5,500, y la tarjeta de un cliente con «Venció hace 12d», su saldo y el botón de WhatsApp" width="600" height="1597"></div></div>
+      </div>
+    </article>
+
+    <article class="paso sub inv" aria-labelledby="p5b">
+      <div class="txt">
+        <h3 id="p5b">Y al final del mes, <em>las cuentas ya están hechas</em>.</h3>
+        <p>Lo cobrado sale solo de los abonos que registraste; los gastos los pones
+          tú.</p>
+        <ul class="lista">
+          <li><b>Qué entró y qué falta cobrar.</b></li>
+          <li><b>Gastos fijos y variables</b>: la renta y la luz se ponen una vez y
+            se proyectan solas.</li>
+          <li><b>Utilidad y caja estimada</b>, ticket promedio y en qué se te va el
+            dinero.</li>
+        </ul>
+        <p class="nota">Finanzas la ve el dueño y quien él diga, no todo el taller.</p>
+      </div>
+      <div class="media">
+        <div class="ventana v-osc">
+          <div class="barra">
+            <span class="luces" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="titulo">Finanzas del mes</span>
+          </div>
+          <div class="recorte r-fin">
+            <img loading="lazy" decoding="async" src="img/finanzas.webp" alt="Finanzas: cobrado en el periodo, pendiente por cobrar, utilidad estimada, gastos fijos y variables, y caja estimada" width="1600" height="1642">
+          </div>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ══ Banda oscura · paso 6 ═════════════════════════════════════════════ -->
+<section class="banda osc recorrido fin">
+  <div class="w">
+    <article class="paso paso-final" aria-labelledby="p6">
+      <span class="num" aria-hidden="true">6</span>
+      <div class="cab">
+        <p class="kick">El equipo</p>
+        <h2 id="p6">Sabes qué hizo cada quien, <em>sin andar vigilando</em>.</h2>
+      </div>
+
+      <div class="textos">
+        <p>Cuántos servicios terminó cada técnico, cuántos equipos atendió y qué
+          calificación le dejó el cliente —la pone él mismo desde su link de
+          seguimiento—.</p>
+        <div>
+          <h3>Y la semana de pago, <em>sin hacer cuentas a mano</em>.</h3>
+          <p>Cada técnico ve en su teléfono su sueldo base, sus comisiones y los
+            servicios que las generaron. Tú ves la nómina de todos y la cierras.</p>
+          <p class="nota">Lo ve quien tú digas.</p>
+        </div>
+      </div>
+
+      <div class="equipo-media">
+        <figure>
+          <div class="tel"><div class="pant p-desemp"><img loading="lazy" decoding="async" src="img/equipo-desempeno-movil.webp" alt="Desempeño del equipo: servicios terminados, equipos atendidos y entregados, y la calificación con estrellas del taller y de cada persona" width="600" height="2022"></div></div>
+          <figcaption>Desempeño del equipo</figcaption>
+        </figure>
+        <figure>
+          <div class="tel"><div class="pant p-semana"><img loading="lazy" decoding="async" src="img/equipo-semana-movil.webp" alt="«Mi semana» de un técnico: total estimado $2,536, sueldo base, comisiones y los servicios que hizo, cada uno con su foto" width="600" height="1434"></div></div>
+          <figcaption>«Mi semana», lo que ve el técnico</figcaption>
+        </figure>
+        <figure class="solo-esc">
+          <div class="ventana v-osc">
+            <div class="barra">
+              <span class="luces" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="titulo">Nómina de la semana</span>
+            </div>
+            <img loading="lazy" decoding="async" src="img/equipo-nomina.webp" alt="La nómina semanal que ve el dueño: por persona, el sueldo base, los servicios, la comisión, los bonos y el total" width="1600" height="780">
+          </div>
+          <figcaption>La nómina, lo que ves tú</figcaption>
+        </figure>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ══ Tu giro (papel) ═══════════════════════════════════════════════════ -->
+<section class="banda papel" id="giro">
   <div class="w">
     <div class="enc">
       <h2>El mismo tablero, <em>sea lo que sea que repares</em>.</h2>
-      <p>No es un sistema para un giro. Estas tres son la misma pantalla, con el
-        trabajo de tres talleres distintos.</p>
+      <p>No es un sistema para un giro. Es la misma pantalla con el trabajo de
+        talleres distintos.</p>
     </div>
-    <div class="rubros">
+    <div class="rubros" tabindex="0" role="region" aria-label="Tableros de tres talleres distintos; desliza para ver más">
       <figure><div class="marco"><img loading="lazy" decoding="async" src="img/rubro--motos.webp" alt="El tablero de un taller de motocicletas: columna Recibida, con la foto de la moto, el cliente, los servicios, las refacciones y el subtotal de cada orden" width="448" height="699"></div>
-        <figcaption>Taller de motos<span>Recibida · En taller · Espera refacción · Lista</span></figcaption></figure>
+        <figcaption>Taller de motos</figcaption></figure>
       <figure><div class="marco"><img loading="lazy" decoding="async" src="img/rubro--bicis.webp" alt="El tablero de un taller de bicicletas: columna Recibida, con la foto de la bici, el cliente, los servicios, las refacciones y el subtotal de cada orden" width="448" height="699"></div>
-        <figcaption>Taller de bicis<span>Recibida · En taller · Espera refacción · Lista</span></figcaption></figure>
+        <figcaption>Taller de bicis</figcaption></figure>
       <figure><div class="marco"><img loading="lazy" decoding="async" src="img/rubro--celulares.webp" alt="El tablero de un taller de celulares: columna Recibido, con la foto del equipo, el cliente, los servicios, las refacciones y el subtotal de cada orden" width="448" height="699"></div>
-        <figcaption>Celulares y cómputo<span>Recibido · En diagnóstico · Espera refacción · Listo</span></figcaption></figure>
+        <figcaption>Celulares y cómputo</figcaption></figure>
     </div>
     <ul class="chips">
       <li>Motocicletas</li><li>Bicicletas</li><li>Máquinas de coser</li>
-      <li>Instrumentos musicales</li><li>Carpintería</li><li>Celulares y cómputo</li>
-      <li>Electrodomésticos</li><li>Relojería</li><li>Maquinaria y herramienta</li>
+      <li>Instrumentos musicales</li><li>Carpintería</li><li>Cómputo y celulares</li>
+      <li>Electrodomésticos</li><li>Relojería y joyería</li><li>Maquinaria y herramienta</li>
     </ul>
-    <p class="dice" style="margin-top:20px">Los estados los pones tú, con los nombres que
-      usa tu taller. No hay una lista fija que aprenderse.</p>
-  </div>
-</section>
-
-<!-- ══ El equipo ══════════════════════════════════════════════════════════ -->
-<section class="banda papel" id="equipo">
-  <div class="w">
-    <div class="enc">
-      <h2>La levanta cualquiera del taller, <em>desde el celular</em>.</h2>
-      <p>No hay una computadora donde se capturan las órdenes. Recepción, el técnico
-        o tú: quien reciba el equipo abre la app y lo mete, con el cliente, la foto
-        y lo que trae.</p>
-    </div>
-    <div class="par par-ancho">
-      <div>
-        <h3>Y cada quien ve lo que le toca</h3>
-        <p class="dice" style="margin-top:10px">Un botón en la barra: <b>Míos</b> deja
-          en la pantalla nada más los equipos de los que tú respondes. Quítalo y está
-          el taller completo. Es el mismo tablero — no hay una vista para el dueño y
-          otra para el técnico.</p>
-        <ul class="lista">
-          <li><b>Recepción, técnico y admin</b> pueden levantar la orden, capturar al
-            cliente, subir fotos y asignar responsable.</li>
-          <li><b>Cualquiera mueve el equipo de columna</b> y deja nota, sin pedirle
-            permiso a nadie.</li>
-          <li><b>Las cuentas son aparte</b>: finanzas la ve el dueño y quien él diga,
-            no todo el taller.</li>
-        </ul>
-      </div>
-      <div class="marco"><img loading="lazy" decoding="async" src="img/equipo.webp" alt="La barra del tablero con el buscador, el botón Míos activo y los filtros, encima de las columnas Recibido y En proceso" width="1400" height="1142"></div>
-    </div>
-  </div>
-</section>
-
-<!-- ══ Servicios, refacciones y precios ═══════════════════════════════════ -->
-<section class="banda" id="trabajo">
-  <div class="w">
-    <div class="enc">
-      <h2>Cada servicio y cada refacción, <em>con su precio</em>.</h2>
-      <p>Le vas agregando lo que lleva —una calibración, un juego de cuerdas, la
-        pieza que hubo que pedir— con su costo. El total se arma solo.</p>
-    </div>
-    <div class="dos-tel">
-      <figure><div class="tel"><img loading="lazy" decoding="async" src="img/tel-cuenta.webp" alt="La pestaña de servicios en el teléfono del cliente: Calibración $500, el desglose de servicios y refacciones, y su saldo" width="1170" height="2070"></div>
-        <figcaption>Los servicios<span>Qué se le está haciendo, y cuánto cuesta cada cosa</span></figcaption></figure>
-      <figure><div class="tel"><img loading="lazy" decoding="async" src="img/tel-refacciones.webp" alt="La pestaña de refacciones: Potenciómetro, 1 pieza, aprobada, $400, y el costo total del instrumento" width="1170" height="1680"></div>
-        <figcaption>Las refacciones<span>Cuál falta, cuántas piezas y si el cliente ya la aprobó</span></figcaption></figure>
-    </div>
-    <p class="dice" style="margin-top:26px"><strong>Y no es una pantalla tuya que
-      luego le explicas: es la misma que él abre.</strong> El desglose que capturas
-      en el taller es exactamente el que ve en su teléfono, con el total y lo que
-      lleva pagado. Por eso deja de llamar a preguntar cuánto va.</p>
-  </div>
-</section>
-
-<!-- ══ El cliente ═════════════════════════════════════════════════════════ -->
-<section class="banda papel">
-  <div class="w">
-    <div class="enc">
-      <h2>Y el link lleva <em>tu nombre, no el nuestro</em>.</h2>
-      <p>Se lo mandas por WhatsApp una vez. No instala nada, no se registra y no
-        tiene contraseña que recordar.</p>
-    </div>
-    <div class="par">
-      <div>
-        <h3>Lo que él ve</h3>
-        <p class="dice" style="margin-top:10px">La última novedad de su equipo, qué le
-          están haciendo, cuánto va costando y cuánto lleva pagado. Con el nombre y el
-          color de tu taller — no ve nuestra marca, ve la tuya.</p>
-        <div class="marco" style="margin-top:22px;max-width:430px"><img loading="lazy" decoding="async" src="img/tel-identidad.webp" alt="El encabezado del seguimiento con el nombre del taller, su sucursal y el saludo al cliente" width="390" height="268"></div>
-      </div>
-      <div class="tel" style="justify-self:center"><img loading="lazy" decoding="async" src="img/tel-cuenta.webp" alt="La página de seguimiento en el teléfono del cliente: última novedad, servicios aplicados y el saldo con lo pagado y lo que falta" width="390" height="690"></div>
-    </div>
-  </div>
-</section>
-
-<!-- ══ El dinero ══════════════════════════════════════════════════════════ -->
-<section class="banda osc">
-  <div class="w">
-    <div class="enc">
-      <h2>Ya no se discute <em>cuánto quedó a deber</em>.</h2>
-      <p>Cada abono queda registrado con su fecha y su forma de pago, y el saldo lo ve
-        el cliente en el mismo link.</p>
-    </div>
-    <div class="par par-inv">
-      <div class="tel"><img loading="lazy" decoding="async" src="img/tel-historial.webp" alt="Historial de la visita: pago recibido por transferencia, ingreso al taller y diagnóstico inicial, cada uno con su fecha" width="390" height="425"></div>
-      <div>
-        <h3>Queda escrito quién hizo qué y cuándo</h3>
-        <p class="dice" style="margin-top:10px">Cuando alguien reclama, no es tu palabra
-          contra la suya. Está la fecha del ingreso, el diagnóstico y el pago, en la
-          misma línea de tiempo que él ya vio.</p>
-        <div class="marco" style="margin-top:22px"><img loading="lazy" decoding="async" src="img/taller-mano.webp" alt="Un teléfono con el tablero de BujiOps abierto, sostenido dentro de un taller de instrumentos, con 140 órdenes y $111,020 entregados" width="1200" height="1120"></div>
-        <p class="dice" style="margin-top:14px;font-size:15px;color:var(--claro)">Un taller de
-          verdad, con sus órdenes de verdad. El nombre del cliente va tapado a
-          propósito: es suyo, no nuestro.</p>
-      </div>
-    </div>
-
-    <div class="enc enc-2">
-      <h2>Y al final del mes, <em>las cuentas ya están hechas</em>.</h2>
-      <p>Lo cobrado sale solo de los abonos que registraste; los gastos los pones tú.
-        Lo que ves no lo capturó nadie aparte.</p>
-    </div>
-    <div class="marco"><img loading="lazy" decoding="async" src="img/finanzas.webp" alt="La pantalla de finanzas: cobrado en el periodo, pendiente por cobrar, utilidad estimada, gastos fijos y variables, caja estimada, y las gráficas de ingresos por día, gastos por categoría e ingresos contra gastos" width="1600" height="1642"></div>
-    <ul class="lista lista-3">
-      <li><b>Qué entró y qué falta cobrar</b>, con la lista de quién debe y desde
-        cuántos días.</li>
-      <li><b>Gastos fijos y variables</b>: la renta y la luz se ponen una vez y se
-        proyectan solas.</li>
-      <li><b>Utilidad y caja estimada</b>, ticket promedio, en qué se te va el dinero
-        y tus clientes que más dejan.</li>
-    </ul>
+    <p class="dice">Y con tu color: seis temas, con los contrastes medidos.</p>
   </div>
 </section>
 
 <!-- ══ Precios ════════════════════════════════════════════════════════════ -->
-<section class="banda" id="precios">
+<section class="banda osc" id="precios">
   <div class="w">
     <div class="enc">
       <h2>Un precio por taller, <em>no por orden</em>.</h2>
@@ -316,24 +441,53 @@
         <a class="btn2" href="https://front.bujiops.app/registro">Empezar</a>
       </div>
     </div>
-    <p class="nota-precio">Precios en pesos mexicanos, por mes. <b>Al año pagas diez
-      meses</b>: $2,999, $4,990 o $17,999. No pedimos tarjeta para empezar — creas tu
-      taller, lo usas, y si te sirve nos escribes para contratar. El cobro todavía lo
-      hacemos por WhatsApp, no en la página.</p>
+    <p class="nota-precio">Precios en pesos mexicanos, por mes. <b>Al año te ahorras
+      casi dos meses</b>: $2,999, $4,990 o $17,999. No pedimos tarjeta para
+      empezar: creas tu taller, lo usas, y contratas cuando quieras.</p>
   </div>
 </section>
-
-<!-- ══ Temas ══════════════════════════════════════════════════════════════ -->
-<section class="banda papel">
+<!-- ══ Preguntas ══════════════════════════════════════════════════════════ -->
+<section class="banda" id="preguntas">
   <div class="w">
     <div class="enc">
-      <h2>Tu taller, <em>con tu color</em>.</h2>
-      <p>El mismo tablero, el tema que elijas. Los contrastes están medidos: se lee
-        igual de bien en los seis.</p>
+      <h2>Lo que casi todos <em>preguntan</em>.</h2>
     </div>
-    <div class="temas">
-      <figure><div class="marco"><img loading="lazy" decoding="async" src="img/tema--cielo.webp" alt="Dos columnas del tablero con el tema claro: Recibido y En proceso, con sus tarjetas y las fotos de los instrumentos" width="1400" height="1432"></div><figcaption>Cielo</figcaption></figure>
-      <figure><div class="marco"><img loading="lazy" decoding="async" src="img/tema--bujia.webp" alt="Las mismas dos columnas del tablero con el tema oscuro" width="1400" height="1432"></div><figcaption>Bujía</figcaption></figure>
+    <div class="preguntas">
+      <details>
+        <summary>¿La prueba se vence?</summary>
+        <p>No. Son cinco órdenes, con hasta tres equipos cada una, y no tienen
+          fecha: si tardas dos semanas en abrirlo, sigue ahí. Sólo confirma tu
+          correo al registrarte.</p>
+      </details>
+      <details>
+        <summary>¿Qué pasa con lo que capturé cuando contrate?</summary>
+        <p>Se queda. Es el mismo taller, con tus clientes y tus órdenes; nadie
+          migra nada.</p>
+      </details>
+      <details>
+        <summary>¿Sirve para lo que yo reparo?</summary>
+        <p>Si recibes algo, lo trabajas y lo entregas, sí. Los estados y sus
+          nombres los pones tú.</p>
+      </details>
+      <details>
+        <summary>¿Mi cliente tiene que instalar algo?</summary>
+        <p>No. Abre un link desde WhatsApp, sin cuenta ni contraseña.</p>
+      </details>
+      <details>
+        <summary>¿Necesito computadora?</summary>
+        <p>No. Todo se hace desde el celular; en computadora o tableta se ve más
+          amplio.</p>
+      </details>
+      <details>
+        <summary>¿Cuánta gente puede usarlo?</summary>
+        <p>Depende del plan: de 1 usuario en la prueba a 20 en Pro. Recepción,
+          técnicos y tú, cada quien con su cuenta.</p>
+      </details>
+      <details>
+        <summary>¿Cómo contrato?</summary>
+        <p>Cuando quieras. Y si tienes dudas antes, nos escribes por WhatsApp y te
+          contesta una persona.</p>
+      </details>
     </div>
   </div>
 </section>
@@ -344,14 +498,6 @@
     <h2>Empieza con los equipos que <em>tengas hoy adentro</em>.</h2>
     <p class="entrada">Creas tu taller en un minuto y capturas lo que esté en el banco.
       Nada que configurar durante semanas, y no te pedimos tarjeta.</p>
-    <ul class="lista lista-3 lista-cierre">
-      <li><b>Cinco órdenes para probar</b>, con hasta tres equipos cada una. Es una
-        muestra de trabajo real, no una demo con datos de mentira.</li>
-      <li><b>No vence.</b> La prueba se mide en trabajo, no en días: si tardas dos
-        semanas en abrirlo, sigue ahí.</li>
-      <li><b>Lo que capturaste se queda.</b> Al contratar es el mismo taller, con tus
-        clientes y tus órdenes — nadie migra nada.</li>
-    </ul>
     <div class="fila">
       <a class="btn" href="https://front.bujiops.app/registro">Crea tu taller gratis</a>
       <a class="btn2" href="https://wa.me/525618622447">O escríbenos por WhatsApp</a>
@@ -361,11 +507,16 @@
 
 </main>
 
-<div class="osc"><div class="w"><footer>
+<div class="osc pie"><div class="w"><footer>
   <span>BujiOps · Control de órdenes y reparaciones</span>
   <span><a href="https://wa.me/525618622447">WhatsApp</a> · <a href="mailto:bujiopsapp@gmail.com">Correo</a>
     · <a href="https://front.bujiops.app/aviso-de-privacidad">Aviso de privacidad</a>
     · <a href="https://front.bujiops.app/terminos">Términos</a></span>
 </footer></div></div>
+
+<!-- Barra fija sólo en el teléfono: el botón al alcance del pulgar en cualquier
+     punto del recorrido, sin volver arriba. CSS puro. -->
+<div class="barra-fija"><a class="btn" href="https://front.bujiops.app/registro">Crea tu taller gratis</a></div>
+
 </body>
 </html>
