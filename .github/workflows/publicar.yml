@@ -1,8 +1,8 @@
 name: Publicar en GitHub Pages
 
 # La página es estática: lo que está en el repositorio es exactamente lo que se
-# sirve. No hay build. Lo único que este workflow agrega son dos revisiones que
-# atrapan los dos errores que de verdad pasan.
+# sirve. No hay build. Lo único que este workflow agrega es una revisión
+# (links, SEO y datos estructurados) que atrapa los errores que de verdad pasan.
 
 on:
   push:
@@ -30,34 +30,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Revisar que estén los archivos que la página necesita
+      # `.github/revisar.mjs` es Node puro, sin dependencias. Errores duros: un
+      # archivo o imagen referenciado que no existe (deja un hueco blanco que
+      # nadie nota hasta que lo ve un prospecto), un ancla rota, SEO faltante o
+      # fuera de límites, dominio distinto del canónico, JSON-LD inválido o con
+      # precios distintos a los de la página. Avisos, sin bloquear: los links
+      # externos caídos (la red de CI es caprichosa) y el WhatsApp de ejemplo,
+      # porque puede querer verse la página antes de tener el número.
+      - name: Revisar links, SEO y datos estructurados
         run: |
           set -euo pipefail
-          for archivo in index.html base.css; do
-            test -f "$archivo" || { echo "::error::falta $archivo"; exit 1; }
-          done
-          # Una imagen referenciada que no existe no rompe la página: deja un
-          # hueco blanco, y nadie lo nota hasta que lo ve un prospecto.
-          faltantes=0
-          for img in $(grep -oE '(src|srcset)="img/[^"]+"' index.html \
-                       | sed -E 's/.*"img\/(.*)"/\1/' | sort -u); do
-            if [ ! -f "img/$img" ]; then
-              echo "::error::index.html referencia img/$img y no existe"
-              faltantes=1
-            fi
-          done
-          [ "$faltantes" -eq 0 ]
+          node .github/revisar.mjs --externos
           echo "Peso de la página: $(du -sh . --exclude=.git | cut -f1)"
-
-      # Escribir por WhatsApp es la única acción de la página. Publicarla con el
-      # marcador de posición pierde todos los contactos, así que se avisa fuerte
-      # — pero no se bloquea: puede querer verse la página antes de tener el
-      # número.
-      - name: Avisar si el WhatsApp sigue siendo el de ejemplo
-        run: |
-          if grep -q 'wa.me/5210000000000' index.html; then
-            echo "::warning::La página se publica con el WhatsApp de ejemplo (wa.me/5210000000000). Nadie va a poder escribir."
-          fi
 
       # Pages hay que prenderlo A MANO la primera vez:
       #   Settings -> Pages -> Build and deployment -> Source: GitHub Actions
