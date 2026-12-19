@@ -73,28 +73,53 @@ mayoría de los números; si alguno no abre la conversación, se prueba con él.
   familia descargada cuesta entre 40 y 90 KB y un salto de texto al cargar,
   justo en los segundos que deciden si la persona se queda. La pila del sistema
   cuesta 0 KB.
+- **El mensaje (refresh 2026-12): tiempo.** La página promete lo que el dueño
+  deja de escribir, de sumar y de contestar, en cuatro temas y en este orden:
+  **Recibir** (cuatro pasos desde el celular), **Tu lista de precios**
+  (servicios y refacciones con el precio puesto), **Abonos** (cada abono con su
+  fecha; el saldo se calcula solo) y **Seguimiento** (la página del cliente, sin
+  app ni contraseña). Después «Empiezas hoy» (tres pasos), **«Y además»** (tablero,
+  registro previo del cliente, página propia del taller, quién te debe, cuentas
+  del mes, desempeño y nómina: título y una línea, sin captura salvo el tablero),
+  los giros, los precios y ocho preguntas. No se dice el tamaño del taller, ni
+  cifras de ahorro, ni que el sistema mande WhatsApp o cobre solo. Todo lo que
+  se afirma sale del brief aprobado; si se añade algo, se verifica contra el
+  producto.
 - **Imágenes WebP**, `loading="lazy"` y bandas lejanas con
-  `content-visibility:auto`. Medido el 2026-12-18 con Chromium: a 390 px la
-  página **carga con ~266 KB** (HTML + CSS + el tablero móvil del héroe + las
-  pantallas del primer bloque); recorrerla entera son **~1,055 KB** a 390 y
-  **~1,170 KB** a 1280, que sólo se pagan si alguien se queda a verla toda.
-  Sin `content-visibility`, `loading="lazy"` solo no alcanza: Chromium pide lo
-  que queda a unos miles de píxeles del pliegue y la carga subía a ~373 KB.
-  Ojo: `contain-intrinsic-size` mide la caja de contenido, sin el relleno de la
-  banda; los `--ih` de `base.css` (por banda y por ancho) están medidos así y
-  mantienen bien puestas las anclas `#precios` y `#preguntas`. **Si cambia el
-  contenido de una banda, hay que volver a medirlos** (se nota porque el menú
-  aterriza corrido).
-- **De dónde salen las capturas.** Las de siempre (tablero, rubros, seguimiento
-  del cliente, finanzas) y las del refresh de 2026-12 (página propia del taller,
-  registro del cliente y su bandeja, cobranza, desempeño del equipo, «Mi
-  semana» y nómina) salen del producto corriendo: los bancos
-  `frontend/e2e/harness/vitrina-*` y `sitio-public` del repositorio
-  `bujia-platform`, con datos inventados de «Taller Santa Cecilia». Se
-  recortan con el marco (ventana o teléfono), nunca se editan ni se dibuja
-  encima. Cada una trae su versión móvil cuando existe; las anchas que no la
-  tienen (finanzas, nómina) se recortan en 390 px por columnas enteras o se
-  omiten (la nómina sólo se muestra en escritorio).
+  `content-visibility:auto`. Medido el 2026-12-19 con Chromium: a 390 px la
+  página **carga con ~253 KB** (HTML + CSS + las dos pantallas del héroe, el
+  historial y las del primer bloque); recorrerla entera son **~560 KB** a 390 y
+  **~635 KB** a 1280, que sólo se pagan si alguien se queda a verla toda.
+  Las capturas del seguimiento del cliente (`tel-identidad`, `tel-historial`,
+  `tel-refacciones`, `tel-cuenta`) están reducidas a 600 px de ancho (bajaron de
+  ~120 KB a ~35 KB cada una): se pintan a ~190–290 px, así que 600 cubre la
+  pantalla de 2x sin pagar de más. **Ninguna imagen se repite** en la página.
+  **Advertencia de los `--ih`:** `contain-intrinsic-size` mide la caja de
+  contenido, sin el relleno de la banda; los `--ih` de `base.css` (por banda y
+  por ancho, a 390 y a 1280) están medidos así y mantienen bien puestas las
+  anclas `#precios`, `#funciones`, `#preguntas` y `#ademas` (medido: a menos de
+  1 px en ambos anchos). **Si cambia el contenido o la altura de una banda —un
+  texto, una captura, una pregunta—, hay que volver a medirlos** (se nota
+  porque el menú aterriza corrido). Entre 861 y 1100 px la banda de precios
+  cambia de altura y el `--ih` de escritorio queda aproximado.
+- **De dónde salen las capturas.** Las del seguimiento del cliente, el tablero y
+  los rubros (de siempre) salen del producto corriendo. Las nuevas del refresh
+  de 2026-12 —la recepción en cuatro pasos (`recepcion-1-cliente`,
+  `recepcion-2-hoja-servicios`, `recepcion-3-orden`, `recepcion-4-fotos`) y el
+  catálogo de refacciones (`cat-refacciones-tel`)— salen de los bancos
+  `frontend/e2e/harness/vitrina-recepcion` y `vitrina-catalogo` del repositorio
+  `bujia-platform`, con datos inventados de «Taller Santa Cecilia». Se enmarcan
+  (teléfono o ventana) y se recortan con el propio marco, nunca se editan ni se
+  dibuja encima. Las capturas de la página propia del taller, el registro del
+  cliente, la cobranza, el desempeño del equipo, las finanzas y la nómina
+  salieron de la página: «Y además» las describe sólo con texto.
+- **Dos teléfonos lado a lado.** En el héroe, «El tuyo» (recepción) y «El de tu
+  cliente» (identidad + historial apilados): el segundo es 1.2 veces más ancho
+  porque su pila es más baja, y así los dos marcos miden lo mismo sin recortar ni
+  rellenar. En los bloques, las tiras de dos teléfonos se deslizan en 390 px y
+  llevan `tabindex="0"` y `role="region"` (**axe lo exige**: sin eso salta
+  `scrollable-region-focusable`); en escritorio no se desplazan, así que ahí son
+  un punto de foco de más que no se pudo quitar sin JavaScript.
 - **La paleta y los contrastes son los del producto.** Quien entra por aquí tiene que
   aterrizar en el producto sin sentir que cambió de empresa. El mínimo del texto
   secundario **cambia con la superficie**: en fondo claro es `slate-500`, sobre
@@ -119,7 +144,7 @@ node .github/revisar.mjs --externos         sin errores (skill `seo-vitrina`)
 axe (wcag2a, wcag2aa, wcag21aa, wcag22aa)   sin faltas, en 1280 y en 390
 desbordamiento horizontal                    ninguno
 ninguna imagen en blanco                     ni una
-peso al cargar en móvil                      ~266 KB hoy (tope 385); que no suba sin motivo
+peso al cargar en móvil                      ~253 KB hoy (tope 385); que no suba sin motivo
 página entera                                ≤1.2 MB en 390 y en 1280
 ```
 
