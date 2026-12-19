@@ -24,11 +24,6 @@
   --am7:#b45309;      /* amber-700 — el acento sobre claro */
   --em:#059669;
   --em4:#34d399;
-  /* Color del fondo de la banda en turno: lo usan el círculo numerado del riel
-     y el desvanecido del héroe. Cada banda lo redefine. */
-  --fondo:#fff;
-  /* Cuánto se monta la ventana del héroe sobre la primera banda oscura. */
-  --cuelga:200px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -57,40 +52,39 @@ a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid
 .osc :focus-visible,.barra-fija :focus-visible{outline-color:var(--am4)}
 
 /* ── Bandas lejanas: no se pintan ni piden sus imágenes hasta que están cerca ──
-   `loading="lazy"` solo no alcanza: el navegador pide todo lo que queda a unos
-   miles de píxeles del pliegue, y en 390 px eso eran 250 KB de pantallas que
-   nadie había visto. Con `content-visibility` la banda ni existe hasta que se
-   acerca. Su alto aproximado (--ih: el de la banda SIN su relleno, porque
-   contain-intrinsic-size mide la caja de contenido; por banda y por ancho)
-   mantiene bien puestas las anclas #precios y #preguntas, que son las del
-   menú. Si cambia el contenido de una banda, se vuelve a medir. */
-main > .banda:not(.primera){content-visibility:auto;contain-intrinsic-size:auto var(--ih,1000px)}
-main > :nth-child(2){--ih:427px}
-main > :nth-child(3){--ih:902px}
-main > :nth-child(4){--ih:790px}
-main > :nth-child(5){--ih:872px}
-main > :nth-child(6){--ih:682px}
-main > :nth-child(7){--ih:684px}
-main > :nth-child(8){--ih:616px}
-main > :nth-child(9){--ih:261px}
+   `loading="lazy"` solo no alcanza: en 390 px el navegador pedía unos 300 KB de
+   pantallas que nadie había visto. Con `content-visibility` la banda ni existe
+   hasta que se acerca. --ih es su alto SIN relleno (contain-intrinsic-size mide
+   la caja de contenido), medido por banda y por ancho; mantiene bien puestas
+   las anclas #precios y #preguntas. Si cambia una banda, se vuelve a medir. */
+main > .banda:not(:first-child){content-visibility:auto;contain-intrinsic-size:auto var(--ih,1000px)}
+main > :nth-child(2){--ih:535px}
+main > :nth-child(3){--ih:533px}
+main > :nth-child(4){--ih:336px}
+main > :nth-child(5){--ih:278px}
+main > :nth-child(6){--ih:847px}
+main > :nth-child(7){--ih:692px}
+main > :nth-child(8){--ih:684px}
+main > :nth-child(9){--ih:985px}
 @media(max-width:860px){
-  main > :nth-child(2){--ih:888px}
-  main > :nth-child(3){--ih:1549px}
-  main > :nth-child(4){--ih:1637px}
-  main > :nth-child(5){--ih:1509px}
-  main > :nth-child(6){--ih:989px}
-  main > :nth-child(7){--ih:2049px}
-  main > :nth-child(8){--ih:611px}
-  main > :nth-child(9){--ih:316px}
+  main > :nth-child(2){--ih:1029px}
+  main > :nth-child(3){--ih:701px}
+  main > :nth-child(4){--ih:650px}
+  main > :nth-child(5){--ih:389px}
+  main > :nth-child(6){--ih:1297px}
+  main > :nth-child(7){--ih:890px}
+  main > :nth-child(8){--ih:2049px}
+  main > :nth-child(9){--ih:1064px}
 }
 
 /* ── Ritmo de contraste ──────────────────────────────────────────────────
    Las bandas alternan de tono y nunca se repite uno dos veces seguidas (blanco
-   y papel cuentan como el mismo): héroe claro → oscuro → papel → oscuro →
-   papel → oscuro → papel → oscuro → blanco → oscuro. */
+   y papel cuentan como el mismo): héroe claro → Recibir oscura → Lista de
+   precios clara → Abonos oscura → Seguimiento clara → Empiezas hoy oscura →
+   Y además clara → Giros oscura → Precios clara → Preguntas y cierre oscura. */
 .banda{padding-block:72px}
-.papel{background:var(--papel);border-block:1px solid var(--linea);--fondo:var(--papel)}
-.osc{background:var(--t);color:#fff;--fondo:var(--t)}
+.papel{background:var(--papel);border-block:1px solid var(--linea)}
+.osc{background:var(--t);color:#fff}
 .osc h2,.osc h3{color:#fff}
 .osc .dice,.osc .enc p{color:var(--claro)}
 
@@ -124,13 +118,11 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--am7)}
 .osc .btn2{background:transparent;border-color:#334155;color:#fff}
 .fila{margin-top:30px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 
-/* ── Héroe: claro y centrado ─────────────────────────────────────────────
-   z-index: la ventana se monta sobre la banda de abajo y tiene que pintarse
-   encima de ella (por eso el héroe no lleva overflow:hidden). `flow-root`: sin
-   él el margen negativo de la ventana se escapa del héroe y su fondo blanco
-   tapa la banda. */
-.hero{position:relative;z-index:2;background:#fff}
-.hero .w{display:flow-root}
+/* ── Héroe: claro, y «el tuyo» junto a «el de tu cliente» ────────────────
+   Escritorio: el texto a la izquierda y los dos teléfonos a la derecha, para
+   que asomen en la primera pantalla. Teléfono: el texto arriba y los dos
+   teléfonos debajo, sin empujar el botón fuera del pliegue. */
+.hero{background:#fff}
 nav{display:flex;justify-content:space-between;align-items:center;padding-block:16px;gap:12px}
 .marca{display:flex;align-items:center;gap:9px;font-weight:850;font-size:21px;letter-spacing:-.025em;
   color:var(--t);text-decoration:none}
@@ -141,16 +133,32 @@ nav{display:flex;justify-content:space-between;align-items:center;padding-block:
 .enlaces a{display:inline-flex;align-items:center;min-height:40px;padding:0 10px;color:var(--t3);
   text-decoration:none;font-weight:650;font-size:15.5px;border-radius:8px}
 .enlaces a:hover{color:var(--t)}
-.portada{text-align:center;padding-top:clamp(26px,4.4vw,60px);display:flex;flex-direction:column;align-items:center}
-.portada h1{margin-top:20px;max-width:15em}
-.portada .entrada{margin-top:22px;max-width:40em;color:var(--t2)}
-.portada .fila{justify-content:center}
+.cabeza{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);
+  align-items:center;padding-block:clamp(20px,3vw,40px) clamp(44px,5vw,64px)}
+.portada{display:flex;flex-direction:column;align-items:flex-start}
+.portada h1{margin-top:20px;font-size:clamp(34px,4.7vw,60px);max-width:13em}
+.portada .entrada{margin-top:22px;color:var(--t2)}
 /* La fila de pruebas ocupa el lugar de los sellos y los logos de clientes que
    aquí no existen todavía, sin inventar ninguno. */
-.pruebas{margin-top:26px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 26px;font-size:15px;color:var(--t2)}
+.pruebas{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px 26px;font-size:15px;color:var(--t2)}
 .pruebas li::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--em);
   margin-right:8px;vertical-align:.12em}
-.vent-hero{margin-top:clamp(34px,4vw,54px);margin-bottom:calc(var(--cuelga) * -1)}
+
+/* Los dos teléfonos. En el héroe los dos marcos miden lo mismo SIN recortar ni
+   rellenar: el del cliente apila dos capturas (identidad + historial, 600×1066)
+   y la de recepción mide 600×1298, así que el del cliente es 1.2 veces más ancho
+   (la proporción de sus alturas) y las pantallas llegan al mismo alto. */
+.dos-tel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.4vw,28px);
+  width:100%;max-width:520px;margin-inline:auto;align-items:start}
+.dos-tel figure{min-width:0;display:flex;flex-direction:column}
+.dos-tel .tel{max-width:none}
+.hero-tel{align-items:stretch;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+.hero-tel .tel{flex:1;display:flex}
+.hero-tel .pant{flex:1;display:flex;flex-direction:column}
+.hero-tel .pant.cli{background:#f1f5f9}
+.hero-tel .pant img{flex:none}
+.hero-tel figcaption{text-align:center;color:var(--t2)}
+.dos-tel figcaption{text-align:center}
 
 /* ── Marcos ──────────────────────────────────────────────────────────────
    Toda captura va enmarcada: una captura suelta parece una imagen pegada; con
@@ -179,86 +187,68 @@ nav{display:flex;justify-content:space-between;align-items:center;padding-block:
 figcaption{margin-top:12px;font-size:15px;font-weight:700}
 .osc figcaption{color:var(--claro);font-weight:600;font-size:14.5px}
 
-/* ── El recorrido: seis pasos unidos por un riel ──────────────────────────
-   Escritorio: riel al centro y los pasos alternan de lado. Teléfono: riel a la
-   izquierda y todo en una columna. El riel y los números en ámbar le dan
-   continuidad a través de las bandas oscuras y claras. */
-.recorrido{position:relative}
-.recorrido::before{content:'';position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;
-  background:var(--am);opacity:.55}
-/* La primera banda arranca bajo la ventana del héroe. */
-.primera{padding-top:calc(var(--cuelga) + 44px)}
-.paso{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-  column-gap:96px;align-items:center;scroll-margin-top:24px}
-.paso + .paso{margin-top:56px}
-.paso .num{position:absolute;left:50%;top:0;transform:translateX(-50%);z-index:2;
-  width:44px;height:44px;border-radius:50%;background:var(--am);color:var(--t);
-  font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center;
-  box-shadow:0 0 0 7px var(--fondo)}
-.paso.inv .media{order:-1}
-.paso .media{display:flex;flex-direction:column;align-items:center;gap:18px;min-width:0}
-.kick{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--am7)}
-.osc .kick{color:var(--am4)}
-.paso h2{margin-top:8px;font-size:clamp(25px,2.7vw,33px);line-height:1.1;letter-spacing:-.03em;max-width:17ch}
-.paso h3{margin-top:24px;font-size:20px;line-height:1.2;letter-spacing:-.02em;font-weight:800}
-.paso.sub h3{margin-top:0;font-size:clamp(22px,2.3vw,28px);line-height:1.12;letter-spacing:-.025em;max-width:20ch}
-.paso p{margin-top:14px;font-size:17px;line-height:1.55;color:var(--t2);max-width:50ch}
-.osc .paso p{color:var(--claro)}
-.paso p b{color:var(--t)}
-.osc .paso p b{color:#fff}
-.paso p.nota{font-size:14.5px;color:var(--t3)}
-.osc .paso p.nota{color:var(--claro)}
 
-/* Lista de puntos con el primer fragmento en negritas. */
-.lista{margin-top:18px;padding:0;display:grid;gap:10px}
+/* ── Los cuatro bloques: sin riel ni números ─────────────────────────────
+   Cada uno abre con lo que se deja de hacer, en gris, y debajo el titular.
+   Texto y pantallas en dos columnas; los bloques alternan de lado. */
+.bloque{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(40px,7vw,96px);
+  align-items:center}
+.bloque.inv .media{order:-1}
+.bloque .media{min-width:0}
+.vez{font-size:15.5px;font-weight:600;color:var(--t3);display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+.osc .vez{color:var(--claro)}
+.vez .rot{font-size:12.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--am7);
+  padding-right:12px;border-right:1px solid #cbd5e1}
+.osc .vez .rot{color:var(--am4);border-color:var(--osc3)}
+.bloque h2{margin-top:14px;font-size:clamp(27px,3vw,38px);line-height:1.1;letter-spacing:-.03em;max-width:17ch}
+.bloque .txt p:not(.vez){margin-top:16px;font-size:17px;line-height:1.55;color:var(--t2);max-width:50ch}
+.osc .bloque .txt p:not(.vez){color:var(--claro)}
+.lista{margin-top:20px;padding:0;display:grid;gap:10px}
 .lista li{position:relative;padding-left:20px;font-size:16.5px;line-height:1.5;color:var(--t2);max-width:50ch}
 .lista li::before{content:"";position:absolute;left:0;top:11px;width:10px;height:2px;
   border-radius:2px;background:var(--am)}
 .lista li b{color:var(--t)}
 .osc .lista li{color:var(--claro)}
 .osc .lista li b{color:#fff}
+.media .dos-tel{max-width:520px}
+/* Las dos pantallas de cada tira miden lo mismo: la de 600×1385 se recorta por abajo
+   (el propio marco corta; la imagen no se deforma). */
+.media .dos-tel .pant{aspect-ratio:600/1298}
+/* Seguimiento: se corta antes de «Tu cuenta», que ya se enseña entera en Abonos. */
+.tel .pant.corte{aspect-ratio:600/628}
+.dos-tel figcaption{font-size:14.5px}
+/* Un solo teléfono (Abonos, Seguimiento). */
+.uno-tel{max-width:290px;margin-inline:auto}
+.uno-tel .tel{max-width:none}
+.uno-tel figcaption{text-align:center;font-size:14.5px}
+/* El cierre del bloque de Seguimiento: la frase de marca, en tamaño de cierre. */
+.bloque .txt p.cita{margin-top:22px;font-size:18px;line-height:1.4;font-weight:600;color:var(--t);
+  border-left:3px solid var(--am);padding-left:16px;max-width:36ch}
+.cita b{color:var(--am7)}
 
-/* Paso 1: el formulario del cliente y la bandeja, lado a lado; luego la página
-   propia (ventana en escritorio, teléfono en móvil). */
-.paso.sub{margin-top:48px}
-.par-tel{display:flex;gap:18px;justify-content:center;align-items:flex-start;width:100%}
-.par-tel figure{flex:1 1 0;min-width:0;max-width:250px}
-.par-tel .tel{max-width:none}
-.p-reg{--alto:400px}
-.p-sitio{--alto:480px}
-.solo-mov{display:none}
-/* Paso 2: el tablero, recortado limpio por el marco. */
-.r-tablero{max-height:380px}
-/* Paso 3: la pestaña de refacciones, hasta el total y la cuenta. */
-.paso .media > .tel{--ancho:270px}
-/* Paso 5: la cobranza hasta la segunda tarjeta, y las cuentas del mes hasta el
-   último recuadro de cifras. Los cortes caen entre tarjetas, no a la mitad. */
-.r-cobranza{aspect-ratio:1200/872}
-.p-cobranza{--alto:520px}
-.r-fin{aspect-ratio:1600/870}
-.paso .media > .ventana{width:100%}
-.r-cobranza img,.r-fin img{width:100%}
+/* ── Empiezas hoy ────────────────────────────────────────────────────────── */
+.tres{margin-top:36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 40px}
+.tres li{display:flex;gap:16px;align-items:flex-start}
+.tres li span{flex:none;width:40px;height:40px;border-radius:50%;background:var(--am);color:var(--t);
+  font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center}
+.tres p{font-size:18px;line-height:1.45;color:var(--claro);padding-top:6px;max-width:26ch}
+.tres p b{color:#fff}
+#empieza .fila{margin-top:38px}
 
-/* Paso 6: el riel sólo llega hasta el número; más abajo las pantallas ocupan
-   todo el ancho y la línea las cruzaría. */
-.recorrido.fin::before{bottom:auto;height:84px}
-/* Paso 6: cierra de lado a lado. Arriba el titular y los dos textos; abajo las
-   tres pantallas, una al lado de otra, sin encimarse. */
-.paso-final{grid-template-columns:1fr;align-items:start;row-gap:30px}
-.paso-final .cab{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:56px}
-.paso-final .cab h2{margin-inline:auto;max-width:24ch;margin-top:8px}
-.paso-final .textos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
-.paso-final .textos h3{margin-top:0;font-size:20px}
-.equipo-media{display:grid;grid-template-columns:240px 240px minmax(0,1fr);gap:28px;align-items:start}
-.equipo-media figure{min-width:0}
-.equipo-media .tel{max-width:none}
-.p-desemp,.p-semana{--alto:430px}
+/* ── Y además ────────────────────────────────────────────────────────────── */
+.ad-tablero{margin-top:34px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);
+  align-items:center}
+.ad-tablero .ventana{width:100%}
+.ad-tablero .recorte{background:var(--t)}
+.ad-txt h3{font-size:clamp(24px,2.5vw,30px);line-height:1.12;letter-spacing:-.025em;font-weight:800}
+.ad-txt p{margin-top:12px;font-size:17px;line-height:1.55;color:var(--t2);max-width:34ch}
+.ad-lista{margin-top:44px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;
+  border-top:1px solid var(--linea)}
+.ad-lista li{padding:20px 0;border-bottom:1px solid var(--linea)}
+.ad-lista h3{font-size:17.5px;line-height:1.3;letter-spacing:-.01em}
+.ad-lista p{margin-top:6px;font-size:16px;line-height:1.5;color:var(--t2);max-width:52ch}
 
-/* ── Cierre y pie ───────────────────────────────────────────────────────── */
-.cierre{text-align:center;padding-bottom:56px}
-.cierre h2{margin:0 auto;max-width:20ch}
-.cierre .entrada{margin:18px auto 0;color:var(--claro);max-width:48ch}
-.cierre .fila{justify-content:center}
+/* ── Pie ─────────────────────────────────────────────────────────────────── */
 /* El pie sigue siendo la misma banda oscura: lo separa sólo una línea. */
 footer{padding-block:26px;border-top:1px solid var(--osc3);color:var(--claro);font-size:14.5px;
   display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
@@ -269,19 +259,20 @@ footer a{color:var(--claro);text-decoration:underline;text-underline-offset:3px;
 footer a:hover{color:#fff}
 footer span:last-child{display:flex;flex-wrap:wrap;align-items:center;gap:0 7px}
 
-/* ── Tu giro ─────────────────────────────────────────────────────────────── */
+
+/* ── Tu giro (banda oscura) ─────────────────────────────────────────────── */
 .rubros{margin-top:34px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .rubros figure{min-width:0}
-.rubros .marco{max-height:360px}
+.rubros .marco{max-height:372px;border-color:var(--osc3)}
 .rubros figcaption{padding-inline:4px}
 .chips{margin-top:26px;display:flex;flex-wrap:wrap;gap:9px}
-.chips li{border:1px solid var(--linea);border-radius:999px;padding:8px 15px;
-  font-size:15.5px;font-weight:600;color:var(--t2);background:#fff}
+.chips li{border:1px solid var(--osc3);border-radius:999px;padding:8px 15px;
+  font-size:15.5px;font-weight:600;color:#cbd5e1;background:var(--osc2)}
 
-/* ── Precios (banda oscura: las tarjetas claras resaltan solas) ───────────── */
+/* ── Precios (banda clara: las tarjetas blancas se separan por su borde) ─── */
 .planes{margin-top:36px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:start}
-.plan{border:1px solid var(--linea);border-radius:16px;padding:22px;background:#fff;color:var(--t)}
-.plan h3{color:var(--t)}
+.plan{border:1px solid var(--linea);border-radius:16px;padding:22px;background:#fff;color:var(--t);
+  box-shadow:0 18px 40px -30px rgba(2,6,23,.3)}
 .plan.elegido{border-color:var(--am);box-shadow:0 20px 44px -24px rgba(245,158,11,.7);position:relative}
 .plan .cinta{position:absolute;top:-13px;left:26px;background:var(--am);color:var(--t);
   font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
@@ -294,37 +285,45 @@ footer span:last-child{display:flex;flex-wrap:wrap;align-items:center;gap:0 7px}
 .plan li::before{content:'';position:absolute;left:0;top:7px;width:9px;height:9px;
   border-radius:50%;background:var(--em)}
 .plan .btn,.plan .btn2{margin-top:22px;width:100%}
-.osc .plan .btn2{background:#fff;border-color:var(--linea);color:var(--t)}
-.nota-precio{margin-top:24px;font-size:15px;color:var(--claro);max-width:70ch}
-.nota-precio b{color:#fff}
+.nota-precio{margin-top:24px;font-size:15px;color:var(--t2);max-width:70ch}
+.nota-precio b{color:var(--t)}
 
-/* ── Preguntas (sin JavaScript: details/summary) ─────────────────────────── */
-.preguntas{margin-top:30px;max-width:820px;border-top:1px solid var(--linea)}
-.preguntas details{border-bottom:1px solid var(--linea)}
+/* ── Preguntas (sin JavaScript: details/summary), sobre banda oscura ─────── */
+.preguntas{margin-top:30px;max-width:820px;border-top:1px solid var(--osc3)}
+.preguntas details{border-bottom:1px solid var(--osc3)}
 .preguntas summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;
-  align-items:center;gap:16px;padding:20px 2px;font-size:18px;font-weight:700;min-height:44px}
+  align-items:center;gap:16px;padding:16px 2px;font-size:18px;font-weight:700;min-height:44px;color:#fff}
 .preguntas summary::-webkit-details-marker{display:none}
 .preguntas summary::after{content:'+';flex:none;width:28px;height:28px;border-radius:50%;
-  background:var(--am1);color:var(--am7);font-size:20px;line-height:26px;text-align:center;
-  border:1px solid #fde68a}
+  background:var(--osc2);color:var(--am4);font-size:20px;line-height:26px;text-align:center;
+  border:1px solid var(--osc3)}
 .preguntas details[open] summary::after{content:'–'}
-.preguntas details p{padding:0 40px 22px 2px;color:var(--t2);max-width:62ch}
+.preguntas details p{padding:0 40px 22px 2px;color:var(--claro);max-width:62ch}
+/* El cierre vive en la misma banda que las preguntas: una línea lo separa. */
+.cierre{margin-top:48px;padding-top:52px;border-top:1px solid var(--osc3);text-align:center}
+.cierre h2{margin:0 auto;max-width:20ch}
+.cierre .entrada{margin:18px auto 0;color:var(--claro);max-width:48ch}
+.cierre .fila{justify-content:center}
 
 /* ── Barra fija (sólo teléfono) ──────────────────────────────────────────── */
 .barra-fija{display:none}
 
 @media(max-width:1100px){
   .planes{grid-template-columns:repeat(2,1fr);gap:20px}
-  .equipo-media{grid-template-columns:240px 240px}
-  .equipo-media .solo-esc{display:none}
+}
+
+@media(max-width:960px){
+  /* Héroe en una columna, centrado: texto y botón primero, teléfonos debajo. */
+  .cabeza{grid-template-columns:1fr;gap:34px}
+  .portada{align-items:center;text-align:center}
+  .portada .fila,.pruebas{justify-content:center}
+  .portada .entrada{max-width:40em}
 }
 
 @media(max-width:860px){
-  :root{--cuelga:112px}
   body{font-size:16px}
   .w{padding-inline:20px}
   .banda{padding-block:52px}
-  .primera{padding-top:calc(var(--cuelga) + 36px)}
   .enc{grid-template-columns:1fr;gap:14px}
   .enc p{padding-bottom:0}
   .enlaces{gap:0}
@@ -333,67 +332,42 @@ footer span:last-child{display:flex;flex-wrap:wrap;align-items:center;gap:0 7px}
   nav{padding-block:10px}
 
   /* Héroe: el botón primario ocupa el ancho; el secundario baja a un enlace
-     para que el producto asome sin hacer scroll. */
-  .portada{padding-top:18px}
+     para que los teléfonos asomen sin hacer scroll. */
+  .cabeza{padding-block:14px 40px;gap:26px}
   .portada h1{margin-top:16px}
-  .portada .entrada{margin-top:16px}
-  .portada .fila{margin-top:22px;flex-direction:column;gap:2px;width:100%}
+  .portada .entrada{margin-top:14px}
+  .portada .fila{margin-top:20px;flex-direction:column;gap:2px;width:100%}
   .portada .btn{width:100%}
   .portada .btn2{border:0;background:none;min-height:44px;padding:8px 12px;font-size:15.5px;
     text-decoration:underline;text-underline-offset:4px;color:var(--t2)}
-  .pruebas{margin-top:8px;gap:4px 14px;font-size:14px}
-  .vent-hero{margin-top:20px}
-  /* El tablero del héroe se corta a media altura y se desvanece al color exacto
-     de la banda oscura en la que se hunde (--t). */
-  .vent-hero .recorte{max-height:330px}
-  .vent-hero .recorte::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;
-    pointer-events:none;background:linear-gradient(rgba(2,6,23,0),var(--t))}
+  .pruebas{margin-top:6px;gap:4px 14px;font-size:14px}
+  .hero-tel{max-width:360px}
+  .hero-tel .tel{padding:6px;border-radius:22px}
+  .hero-tel .pant{border-radius:17px}
 
-  /* Recorrido: riel a la izquierda, una sola columna. */
-  .recorrido::before{left:35px}
-  .paso{grid-template-columns:minmax(0,1fr);padding-left:52px;row-gap:22px}
-  .paso + .paso{margin-top:48px}
-  .paso .num{left:0;transform:none;width:32px;height:32px;font-size:16px;box-shadow:0 0 0 5px var(--fondo)}
-  .paso.inv .media{order:0}
-  .paso .media{align-items:stretch}
-  .paso h2{font-size:27px;max-width:none}
-  .paso h3{font-size:19px;margin-top:20px}
-  .paso.sub h3{margin-top:0}
-  .paso p{font-size:16px}
-  .paso .media > .tel,.par-tel,.paso .media > .ventana{align-self:center}
-  .paso.sub{margin-top:48px}
-  .solo-esc{display:none}
-  .solo-mov{display:block}
-
-  /* Paso 1: un teléfono grande a la vez, no dos chicos. */
-  .par-tel{flex-direction:column;align-items:center;gap:26px}
-  .par-tel figure{max-width:270px;width:100%}
-  .p-reg{--alto:380px}
-  .paso .media > .tel{--ancho:270px}
-  .p-sitio{--alto:420px}
-  /* Paso 2: sólo la mitad derecha del tablero (el botón «Míos» y la columna En
-     proceso), al doble de tamaño para que se lea. */
-  .r-tablero{max-height:290px}
-  .ventana .recorte .mov-der{width:200%;max-width:none;margin-left:-94%}
-  /* Paso 5: la versión móvil de la cobranza; de las cuentas del mes, sólo las
-     dos primeras columnas de cifras, enteras. */
-  .r-fin{aspect-ratio:1056/424}
-  .ventana .r-fin img{width:151.5%;max-width:none}
-  .p-cobranza{--alto:529px}
-  /* Paso 6: una pantalla debajo de la otra, cada una con su texto antes. */
-  .paso-final{padding-left:52px}
-  .paso-final .cab{align-items:flex-start;text-align:left;padding-top:0}
-  .paso-final .cab h2{margin-inline:0}
-  .paso-final .textos{grid-template-columns:1fr;gap:22px}
-  .equipo-media{display:flex;flex-direction:column;align-items:center;gap:28px}
-  .equipo-media figure{width:100%;max-width:270px}
-  .p-desemp,.p-semana{--alto:420px}
-
+  /* Bloques: texto y luego las pantallas; las dos pantallas se deslizan, con
+     la segunda asomando, para que cada una se lea a un tamaño de verdad. */
+  .bloque{grid-template-columns:minmax(0,1fr);row-gap:30px}
+  .bloque.inv .media{order:0}
+  .bloque h2{font-size:27px;max-width:none}
+  .bloque .txt p:not(.vez){font-size:16px}
+  .media .dos-tel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;
+    margin-inline:-20px;padding:2px 20px 8px;width:auto;max-width:none;scroll-padding-inline:20px}
+  .media .dos-tel figure{flex:0 0 66%;max-width:270px;scroll-snap-align:start}
+  .uno-tel{max-width:250px}
+  .tres{grid-template-columns:1fr}
+  .ad-tablero{grid-template-columns:1fr;gap:20px}
+  .ad-tablero .recorte{max-height:316px}
+  .rubros .marco{max-height:264px}
+  .vez{display:block}
+  .vez .rot{display:block;border-right:0;padding-right:0;margin-bottom:3px}
+  .ad-lista{grid-template-columns:1fr}
   .rubros{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;gap:14px;
     margin-inline:-20px;padding-inline:20px;padding-bottom:6px}
   .rubros figure{flex:0 0 74%;scroll-snap-align:start}
   .planes{grid-template-columns:1fr}
   .preguntas summary{font-size:17px}
+  .cierre{margin-top:40px;padding-top:44px}
 }
 
 /* Teléfono: la barra con el botón, al alcance del pulgar en cualquier punto
@@ -410,7 +384,7 @@ footer span:last-child{display:flex;flex-wrap:wrap;align-items:center;gap:0 7px}
   /* El pie deja sitio a la barra para que no tape nada. */
   .pie{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
   @supports (animation-timeline:scroll()){
-    .barra-fija{animation:sube linear both;animation-timeline:scroll(root block);animation-range:360px 440px}
+    .barra-fija{animation:sube linear both;animation-timeline:scroll(root block);animation-range:432px 467px}
     @keyframes sube{
       from{opacity:0;visibility:hidden;transform:translateY(100%)}
       to{opacity:1;visibility:visible;transform:none}
@@ -424,3 +398,4 @@ footer span:last-child{display:flex;flex-wrap:wrap;align-items:center;gap:0 7px}
 .error-404{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-block:48px}
 .error-404 .marca{margin-bottom:28px}
 .error-404 .entrada{color:var(--claro)}
+
