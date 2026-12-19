@@ -1,0 +1,134 @@
+# Instagram de BujiOps — paquete de arranque
+
+Todo lo que dicen estas piezas ya está en la vitrina (bujiops.app) y usa sus
+mismas capturas reales. No hay testimonios, cifras de ahorro ni funciones que
+no existan.
+
+## El perfil
+
+- **Usuario:** `@bujiops` (si está ocupado: `@bujiops.app` o `@bujiopsmx`)
+- **Nombre:** BujiOps · Sistema para talleres
+- **Categoría:** Software
+- **Foto:** `00-perfil.png`
+- **Bio:**
+
+  > Recibe, cobra y avisa desde el celular 🔧
+  > Tu cliente ve cómo va su equipo, sin bajar ninguna app.
+  > Motos · bicis · celulares · instrumentos y más
+  > 👇 Crea tu taller gratis, sin tarjeta
+
+- **Link:** `https://bujiops.app/`
+- **Botón de contacto:** WhatsApp 56 1862 2447
+- **Historias destacadas (4):** Cómo funciona · Precios · Preguntas · Giros
+
+## Las 9 primeras publicaciones
+
+Formato 1080×1350 (4:5). Publicar en este orden; la 1 queda fijada.
+
+### 1 · Presentación — `01-presentacion.png` (fijar)
+> Recibes el equipo, eliges lo que lleva de tu lista de precios, anotas los
+> abonos y tu cliente ve cómo va desde su teléfono. Sin cuaderno y sin llamadas.
+>
+> BujiOps es el control de órdenes y reparaciones para tu taller. Lo usas
+> desde el celular.
+>
+> 👉 Crea tu taller gratis: link en el perfil. Sin tarjeta.
+
+### 2 · Carrusel «¿Cómo va?» — `02-seguimiento-1…5.png`
+> ¿Cuántas veces al día te preguntan «¿cómo va mi equipo?» 📲
+>
+> Le mandas un link por WhatsApp una sola vez. Tu cliente ve la última
+> novedad, qué le están haciendo, cuánto va costando y cuánto lleva pagado.
+> No instala nada, no se registra y no tiene contraseña.
+>
+> Y lleva el nombre y el color de TU taller, no el nuestro.
+>
+> ¿A ti cuántas llamadas te llegan al día? Cuéntanos 👇
+
+### 3 · Carrusel «Recibir en 4 pasos» — `03-recepcion-1…6.png`
+> En vez de la nota de papel 📝
+>
+> 1. El cliente
+> 2. Lo que se le va a hacer
+> 3. El total, antes de que se vaya
+> 4. Las fotos de cómo llegó
+>
+> Lo levanta quien esté en el mostrador, con el teléfono en la mano, y queda
+> con su folio. Guarda esta publicación para cuando lo pruebes.
+
+### 4 · Abonos — `04-abonos.png`
+> «¿No que ya te había dado $500?»
+>
+> Cada abono se anota al momento, con su fecha y su forma de pago. El saldo
+> se calcula solo y tu cliente lo ve en su teléfono. Ya no se discute cuánto
+> quedó a deber.
+
+### 5 · Giros — `05-giros.png`
+> No es un sistema para un solo giro. Si recibes algo, lo trabajas y lo
+> entregas, te sirve: motos, bicis, celulares y cómputo, instrumentos,
+> máquinas de coser, electrodomésticos, relojería, carpintería, maquinaria.
+>
+> Los estados y sus nombres los pones tú. ¿Qué reparas en tu taller? 👇
+
+### 6 · Pregunta frecuente — `06-sin-app.png`
+> ¿Tu cliente tiene que bajar una app? No.
+> ¿Registrarse? Tampoco.
+>
+> Abre un link que le mandas por WhatsApp y ya.
+
+### 7 · Lista de precios — `07-lista-de-precios.png`
+> ¿Cuánto cobraste la vez pasada por ese mismo trabajo?
+>
+> Cargas tus servicios y refacciones una vez. Al recibir los eliges de tu
+> lista y el total se arma solo. Y no tienes que cargar todo antes de
+> empezar: lo que no esté, lo escribes a mano ahí mismo.
+
+### 8 · Precios — `08-precios.png`
+> Un precio por taller, no por orden. Sin comisión por lo que factures.
+>
+> · Prueba $0: 5 órdenes, no vence, sin tarjeta
+> · Solo $299 al mes
+> · Taller $499 al mes
+> · Pro $1,799 al mes
+>
+> Precios en pesos mexicanos. Al año te ahorras casi dos meses.
+
+### 9 · Empieza hoy — `09-empieza-hoy.png`
+> Empieza con los equipos que tengas hoy adentro.
+>
+> Creas tu taller en un minuto, recibes tu primer equipo desde el celular y
+> le mandas el link a tu cliente. Nada que configurar durante semanas.
+>
+> 👉 Link en el perfil.
+
+## Hashtags (5 a 8 por publicación, rotando)
+
+`#tallermecanico #tallerdemotos #tallerdebicicletas #reparaciondecelulares
+#laudero #tallerdereparacion #serviciotecnico #ordenesdeservicio
+#negociosmexicanos #pymesmexico #emprendedoresmexico #controldetaller`
+
+## Calendario de las primeras 3 semanas
+
+Tres publicaciones por semana (lunes, miércoles, viernes) e historias los
+demás días.
+
+| Semana | Lunes | Miércoles | Viernes |
+|---|---|---|---|
+| 1 | 1 Presentación | 2 «¿Cómo va?» | 3 Recibir en 4 pasos |
+| 2 | 4 Abonos | 5 Giros | 6 ¿Bajar una app? |
+| 3 | 7 Lista de precios | 8 Precios | 9 Empieza hoy |
+
+## Ideas para historias y reels (sin diseño, con el celular)
+
+- **Reel de 20 s:** grabar la pantalla recibiendo un equipo de principio a fin.
+- **Reel:** mandar el link por WhatsApp y abrirlo en otro teléfono.
+- **Encuesta:** «¿Dónde anotas tus órdenes?» Libreta / Excel / WhatsApp / Sistema.
+- **Caja de preguntas:** «¿Qué es lo más latoso de recibir un equipo?»
+- **Preguntas de la vitrina, una por historia:** ¿necesito computadora?,
+  ¿hace facturas? (no), ¿qué pasa si dejo de pagar?
+
+## Cómo regenerar las imágenes
+
+```bash
+cd instagram/src && node render.js   # edita posts.html y vuelve a correr
+```
