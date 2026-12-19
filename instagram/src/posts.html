@@ -1,0 +1,145 @@
+<!doctype html><html lang="es"><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,sans-serif;background:#888;display:flex;flex-wrap:wrap;gap:20px;padding:20px;width:5600px}
+.post{width:1080px;height:1350px;padding:84px 84px 0;display:flex;flex-direction:column;overflow:hidden;position:relative;flex:none}
+.post.sq{height:1080px}
+.osc{background:#020617;color:#fff;--em:#fbbf24;--p:#cbd5e1;--k:#fbbf24;--card:#0f172a;--line:#1e293b;--mut:#94a3b8}
+.claro{background:#f8fafc;color:#020617;--em:#b45309;--p:#334155;--k:#b45309;--card:#fff;--line:#e2e8f0;--mut:#64748b}
+.ambar{background:#f59e0b;color:#020617;--p:#1e293b;--k:#020617;--card:#fffbeb;--line:#fcd34d;--mut:#422006}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:64px}
+.marca{display:flex;align-items:center;gap:14px;font-weight:800;font-size:38px;letter-spacing:-.025em}
+.marca i{width:30px;height:30px;border-radius:50%;background:#f59e0b}
+.ambar .marca i{background:#020617}
+.n{font-size:28px;font-weight:600;color:var(--mut)}
+.k{font-size:28px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--k);margin-bottom:22px}
+h1{font-family:'Inter Display',Inter,sans-serif;font-weight:800;font-size:92px;line-height:1.02;letter-spacing:-.035em;text-wrap:balance}
+h1.g{font-size:118px}
+h1 em{font-style:normal;color:var(--em)}
+.ambar h1{line-height:1.1}
+.ambar h1 em,.ambar .resp em{text-decoration:underline;text-decoration-thickness:.09em;text-underline-offset:.1em;text-decoration-color:#020617}
+p{font-size:38px;line-height:1.35;color:var(--p);margin-top:30px;text-wrap:pretty;max-width:880px}
+.vis{flex:1;display:flex;justify-content:center;align-items:flex-start;gap:36px;margin-top:56px;min-height:0}
+.tel{width:var(--w,440px);background:#020617;border-radius:52px;padding:14px;outline:2px solid #334155;box-shadow:0 50px 90px -30px rgba(0,0,0,.55);flex:none}
+.tel div{border-radius:40px;overflow:hidden;background:#f1f5f9}
+.tel img{width:100%;display:block}
+.tel.b{margin-top:70px}
+.osc .tel{outline-color:#64748b;box-shadow:0 0 0 10px rgba(148,163,184,.08),0 50px 90px -30px #000}
+.vis.c{align-items:center;padding-bottom:84px;margin-top:20px}
+.ambar .plan.d{border-color:#020617;border-width:4px}
+.burb{background:var(--card);border:2px solid var(--line);border-radius:44px 44px 44px 8px;padding:56px 56px;font-family:'Inter Display';font-weight:800;font-size:104px;line-height:1.04;letter-spacing:-.035em;text-wrap:balance}
+.resp{font-size:50px;font-weight:700;line-height:1.2;margin-top:56px;letter-spacing:-.02em;text-wrap:balance}
+.resp em{font-style:normal;color:var(--em)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:auto 0;padding-bottom:170px}
+.col{border-radius:28px;padding:36px 34px;background:var(--card);border:2px solid var(--line)}
+.col.si2{border-color:#f59e0b}
+.col h3{font-size:30px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:26px}
+.col.si2 h3{color:var(--em)}
+.col li{list-style:none;font-size:40px;font-weight:650;line-height:1.2;padding:30px 0;border-top:2px solid var(--line)}
+.col:not(.si2) li{color:var(--mut);text-decoration:line-through;text-decoration-thickness:2px}
+.ven{width:100%;border-radius:22px;overflow:hidden;outline:2px solid #64748b;box-shadow:0 50px 90px -30px #000}
+.ven img{width:205%;display:block}
+.paso.ch i{background:none;border:4px solid #f59e0b;color:var(--em);border-radius:18px}
+.pie{position:absolute;left:84px;right:84px;bottom:70px;display:flex;justify-content:space-between;align-items:center;font-size:30px;font-weight:600;color:var(--mut)}
+.btn{background:#f59e0b;color:#020617;font-weight:800;font-size:36px;padding:26px 40px;border-radius:18px;display:inline-block}
+.ambar .btn{background:#020617;color:#fff}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:200px}
+.si{font-family:'Inter Display';font-weight:800;font-size:260px;letter-spacing:-.05em;line-height:.9;color:var(--em);margin-top:30px}
+.ambar .si{color:#020617}
+.planes{margin:auto 0;padding-top:44px;padding-bottom:170px;display:grid;gap:20px}
+.plan{background:var(--card);border:2px solid var(--line);border-radius:26px;padding:30px 40px;display:flex;justify-content:space-between;align-items:center}
+.plan b{font-size:40px;font-weight:800;display:block}
+.plan span{font-size:28px;color:var(--mut)}
+.plan strong{font-family:'Inter Display';font-size:60px;font-weight:800;letter-spacing:-.03em}
+.plan strong small{font-size:28px;font-weight:600;color:var(--mut)}
+.plan.d{border-color:#f59e0b}
+.pasos{margin:auto 0;padding-bottom:170px;display:grid;gap:28px}
+.paso{display:flex;gap:28px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:26px;padding:44px 40px;font-size:46px;font-weight:700}
+.paso i{font-style:normal;flex:none;width:72px;height:72px;border-radius:50%;background:#f59e0b;color:#020617;display:grid;place-items:center;font-weight:800}
+.paso small{display:block;font-size:30px;font-weight:500;color:var(--mut);margin-top:4px}
+.avatar{width:1080px;height:1080px;background:#020617;display:grid;place-items:center;flex:none}
+.avatar i{width:560px;height:560px;border-radius:50%;background:#f59e0b}
+</style><body><script>
+const T=(src,w,cls='')=>`<div class="tel ${cls}" style="--w:${w}px"><div><img src="../../img/${src}"></div></div>`;
+const cab=n=>`<div class="top"><div class="marca"><i></i>BujiOps</div></div>`;
+const pie=(a='bujiops.app',b='')=>`<div class="pie"><span>${a}</span><span>${b}</span></div>`;
+const des='Desliza →';
+const P=(id,th,body,sq)=>document.body.insertAdjacentHTML('beforeend',`<div class="post ${th} ${sq?'sq':''}" id="${id}">${body}</div>`);
+const std=(n,k,h,p,vis,c='')=>`${cab(n)}<div class="k">${k}</div><h1>${h}</h1>${p?`<p>${p}</p>`:''}<div class="vis ${c}">${vis}</div>`;
+const cta=(n,h,p)=>`${cab(n)}<div class="mid"><h1 class="g">${h}</h1><p>${p}</p><div style="margin-top:56px"><span class="btn">Crea tu taller gratis</span></div></div>${pie('Link en el perfil · bujiops.app','Sin tarjeta')}`;
+const hero=std('','Control de órdenes y reparaciones','Recibe, cobra y avisa <em>sin escribirlo dos veces</em>.','Tu taller desde el celular. Tu cliente ve cómo va, sin bajar ninguna app.',T('recepcion-3-orden.webp',400)+T('tel-cuenta.webp',400,'b'));
+P('00-perfil','',`<div class="avatar"><i></i></div>`,1);document.getElementById('00-perfil').style.padding=0;
+P('01-presentacion','osc',hero);
+P('01-presentacion--opcion-clara','claro',hero);
+P('01-presentacion--opcion-ambar','ambar',hero);
+// 02 seguimiento
+P('02-seguimiento-1','ambar',`${cab('1/5')}<div class="mid"><div class="k">Seguimiento</div><h1 class="g">¿Cuántas veces al día te preguntan <em>«¿cómo va?»</em></h1></div>${pie('',des)}`);
+P('02-seguimiento-2','osc',std('2/5','En vez de contestar','Le mandas un link por WhatsApp. <em>Una vez.</em>','No instala nada, no se registra y no tiene contraseña.',T('tel-identidad.webp',700),'c'));
+P('02-seguimiento-3','osc',std('3/5','Lo que ve tu cliente','La última novedad y <em>qué le están haciendo</em>.','',T('tel-historial.webp',640),'c'));
+P('02-seguimiento-4','osc',std('4/5','Lo que ve tu cliente','Cuánto va costando y <em>cuánto lleva pagado</em>.','',T('tel-cuenta.webp',560)));
+P('02-seguimiento-5','claro',cta('5/5','No ve nuestra marca. <em>Ve la tuya.</em>','La página lleva el nombre y el color de tu taller.'));
+// 03 recepcion
+P('03-recepcion-1','claro',std('1/6','En vez de la nota de papel','Recibes un equipo en <em>cuatro pasos</em>, desde el celular.','',T('recepcion-1-cliente.webp',300)+T('recepcion-3-orden.webp',300,'b')+T('recepcion-4-fotos.webp',300))+pie('',des));
+[['recepcion-1-cliente.webp','Paso 1','<em>El cliente.</em>','Lo buscas por nombre o teléfono, o lo creas ahí mismo.'],
+ ['recepcion-2-hoja-servicios.webp','Paso 2','<em>Lo que se le va a hacer.</em>','Lo eliges de tu lista, con el precio ya puesto.'],
+ ['recepcion-3-orden.webp','Paso 3','<em>El total,</em> mientras recibes.','Antes de que el cliente se vaya.'],
+ ['recepcion-4-fotos.webp','Paso 4','<em>Las fotos</em> de cómo llegó.','Quedan en la orden, para cuando haga falta enseñarlas.']
+].forEach((s,i)=>P(`03-recepcion-${i+2}`,'claro',std(`${i+2}/6`,s[1],s[2],s[3],T(s[0],470))));
+P('03-recepcion-6','ambar',cta('6/6','Y queda <em>con su folio</em>.','Lo levanta quien esté en el mostrador, con el teléfono en la mano.'));
+// sueltos
+P('04-abonos','ambar',std('','En vez de sumar en la libreta','Ya no se discute <em>cuánto quedó a deber</em>.','Cada abono, anotado al momento. El saldo se calcula solo y tu cliente lo ve en su teléfono.',T('tel-cuenta.webp',520)));
+P('05-giros','osc',std('','Motos · bicis · celulares · instrumentos y más','El mismo tablero, <em>sea lo que sea que repares</em>.','',T('rubro--motos.webp',310)+T('rubro--bicis.webp',310,'b')+T('rubro--celulares.webp',310)));
+P('06-sin-app','claro',`${cab('')}<div class="mid"><div class="k">Lo que casi todos preguntan</div><h1>¿Mi cliente tiene que bajar una app o registrarse?</h1><div class="si">No.</div><p>Abre un link que le mandas por WhatsApp. No instala nada y no tiene contraseña.</p></div>${pie()}`);
+P('07-lista-de-precios','claro',std('','En vez de acordarte cuánto cobraste','Tus servicios y refacciones, <em>con el precio ya puesto</em>.','Los cargas una vez. Al recibir los eliges y el total se arma solo.',T('recepcion-2-hoja-servicios.webp',400)+T('cat-refacciones-tel.webp',400,'b')));
+P('08-precios','ambar',`${cab('')}<div class="k">Precios en pesos, por mes</div><h1>Un precio por taller, <em>no por orden</em>.</h1><div class="planes">
+<div class="plan"><div><b>Prueba</b><span>5 órdenes · no vence · sin tarjeta</span></div><strong>$0</strong></div>
+<div class="plan"><div><b>Solo</b><span>Órdenes sin límite · 2 usuarios</span></div><strong>$299<small> /mes</small></strong></div>
+<div class="plan d"><div><b>Taller</b><span>5 usuarios · 2 sucursales</span></div><strong>$499<small> /mes</small></strong></div>
+<div class="plan"><div><b>Pro</b><span>20 usuarios · hasta 5 sucursales</span></div><strong>$1,799<small> /mes</small></strong></div></div>${pie('Sin comisión por lo que cobres','bujiops.app')}`);
+P('09-empieza-hoy','osc',`${cab('')}<div class="k">Sin tarjeta y sin instalar nada</div><h1>Empiezas hoy, <em>con lo que ya tienes adentro</em>.</h1><div class="pasos">
+<div class="paso"><i>1</i><div>Creas tu taller.<small>En un minuto.</small></div></div>
+<div class="paso"><i>2</i><div>Recibes tu primer equipo.<small>Desde el celular.</small></div></div>
+<div class="paso"><i>3</i><div>Le mandas el link a tu cliente.<small>Por WhatsApp.</small></div></div></div>${pie('Link en el perfil · bujiops.app','La prueba no vence')}`);
+
+const M='mas-opciones/';
+const frase=(id,th,q,r)=>P(M+id,th,`${cab()}<div class="mid"><div class="k">Se oye en todos los talleres</div><div class="burb">${q}</div><div class="resp">${r}</div></div>${pie()}`);
+frase('A1-frase-asi-no-venia','osc','«Así no venía rayada.»','Las fotos de cómo llegó <em>quedan en la orden</em>, para cuando haga falta enseñarlas.');
+frase('A2-frase-cuanto-debo','claro','«¿Y cuánto le quedé a deber?»','El saldo <em>se calcula solo</em>. Y tu cliente lo ve en su teléfono.');
+frase('A3-frase-ya-quedo','ambar','«¿Ya quedó mi equipo?»','Tu cliente ve cómo va <em>desde su teléfono</em>, sin llamarte.');
+P(M+'B-antes-y-ahora','osc',`${cab()}<div class="k">El mismo taller, sin escribirlo dos veces</div><h1>De la libreta <em>al celular</em>.</h1><div class="cols"><div class="col"><h3>Antes</h3><ul><li>La nota de papel</li><li>Sumar abonos en la libreta</li><li>Contestar «¿cómo va?»</li><li>Acordarte cuánto cobraste</li></ul></div><div class="col si2"><h3>Con BujiOps</h3><ul><li>Orden con folio y fotos</li><li>El saldo se calcula solo</li><li>Un link por WhatsApp</li><li>Tu lista de precios</li></ul></div></div>${pie()}`);
+P(M+'C-consejo-que-anotar','claro',`${cab()}<div class="k">Consejo de mostrador · Guárdalo</div><h1>5 cosas que anotar <em>antes de que el cliente se vaya</em>.</h1><div class="pasos" style="gap:14px;padding-top:40px">${['Nombre y teléfono','La falla, con sus palabras','Fotos de cómo llegó','Qué se le va a hacer y cuánto cuesta','Cuánto dejó de anticipo'].map((t,i)=>`<div class="paso ch" style="padding:20px 30px;font-size:38px"><i>${i+1}</i><div>${t}</div></div>`).join('')}</div>${pie()}`);
+P(M+'D-quien-te-debe','ambar',`${cab()}<div class="mid"><div class="k">Y además, cuando lo necesites</div><h1 class="g">Quién te debe, <em>y desde cuándo</em>.</h1><p>Una lista con un botón que abre WhatsApp con el mensaje ya escrito. Tú sólo le das enviar.</p></div>${pie()}`);
+const faq=(id,th,q,r)=>P(M+id,th,`${cab()}<div class="mid"><div class="k">Lo que casi todos preguntan</div><h1>${q}</h1><div class="si">No.</div><p>${r}</p></div>${pie()}`);
+faq('E1-pregunta-computadora','osc','¿Necesito computadora?','Recibir un equipo, agregar servicios y refacciones y anotar abonos se hace desde el celular.');
+faq('E2-pregunta-prueba-vence','ambar','¿La prueba se vence?','Son cinco órdenes y no tienen fecha: si tardas dos semanas en abrirlo, sigue ahí.');
+[['motos','Para tu taller de <em>motos</em>.'],['bicis','Para tu taller de <em>bicis</em>.'],['celulares','Para tu taller de <em>celulares y cómputo</em>.']].forEach(([g,h],i)=>P(M+`F${i+1}-giro-${g}`,['ambar','osc','claro'][i],std('','El mismo sistema, con tu trabajo',h,'Recibes, cobras y avisas desde el celular. Los estados y sus nombres los pones tú.',T(`rubro--${g}.webp`,520))));
+P(M+'G-tablero','osc',std('','El tablero','Qué está recibido, en proceso, <em>esperando pieza y listo</em>.','Con los nombres que usa tu taller.',`<div class="ven"><img src="../../img/real-tablero--bujia.webp"></div>`));
+
+[['A4-frase-cuanto-cobraste','claro','«¿Cuánto me cobraste la vez pasada?»','Tus servicios, <em>con el precio ya puesto</em>. Ya no lo buscas.'],
+ ['A5-frase-ya-di-anticipo','osc','«Yo ya le había dado un anticipo.»','Cada abono queda anotado, <em>con su fecha y su forma de pago</em>.'],
+ ['A6-frase-luego-paso','ambar','«Luego paso a pagarle.»','Quién te debe y desde cuándo, <em>en una lista</em>. Con un botón que abre WhatsApp.'],
+ ['A7-frase-la-nota','osc','«¿Dónde quedó la nota?»','Cada orden queda <em>con su folio</em>, en tu celular.'],
+ ['A8-frase-otra-falla','claro','«Yo le dije que era otra cosa.»','La falla que reporta el cliente, <em>escrita con sus palabras</em>.'],
+ ['A9-frase-tiene-la-pieza','ambar','«¿Tiene la pieza o hay que pedirla?»','Tus refacciones, <em>con su existencia</em>.'],
+ ['A10-frase-cuanto-va-a-ser','osc','«¿Y como cuánto va a ser?»','El total se ve <em>mientras recibes</em>, antes de que el cliente se vaya.'],
+ ['A11-frase-a-que-hora','claro','«¿A qué hora abren?»','Tu taller con <em>su propia página</em>: tus servicios, tu horario y cómo llegar.']
+].forEach(a=>frase(...a));
+const consejo=(id,th,h,items)=>P(M+id,th,`${cab()}<div class="k">Consejo de mostrador · Guárdalo</div><h1>${h}</h1><div class="pasos" style="gap:16px;padding-top:40px">${items.map((t,i)=>`<div class="paso ch" style="padding:${items.length>4?20:30}px 30px;font-size:38px"><i>${i+1}</i><div>${t}</div></div>`).join('')}</div>${pie()}`);
+consejo('C2-consejo-fotos','osc','4 fotos <em>antes de recibir</em> cualquier equipo.',['De frente','Por atrás','Los golpes y rayones que ya trae','El número de serie, o lo que lo identifica']);
+consejo('C3-consejo-dar-precio','ambar','Cómo dar un precio <em>sin quedar mal</em>.',['Di qué incluye y qué no','Si no sabes, di «se cotiza al abrirlo»','Avisa antes de pasarte de lo acordado','Déjalo por escrito']);
+consejo('C4-consejo-anticipos','claro','Anticipos <em>sin pleitos</em>.',['Anótalo en el momento, no al rato','Con fecha y forma de pago','Dile cuánto queda a deber','Que tu cliente también lo tenga']);
+consejo('C5-consejo-al-entregar','osc','4 pasos <em>antes de entregar</em>.',['Enséñale lo que se le hizo','Compáralo con las fotos de cómo llegó','Cobra el saldo y anótalo','Dile qué revisar la próxima vez']);
+consejo('C6-consejo-nadie-recoge','claro','Equipos que <em>nadie recoge</em>.',['Avisa el mismo día que queda listo','Vuelve a avisar, por escrito','Anota cada aviso con su fecha','Ten tu plazo a la vista en el mostrador']);
+consejo('C7-consejo-tres-preguntas','ambar','3 preguntas <em>al recibir</em>.',['¿Qué le pasa, y desde cuándo?','¿Ya lo revisó alguien más?','¿Para cuándo lo necesita?']);
+
+const C=(src,w,cls='')=>`<div class="tel ${cls}" style="--w:${w}px"><div><img src="capturas/${src}.webp"></div></div>`;
+[['motos','motos','la moto','su moto','las motos'],['celulares','celulares','el equipo','su celular','los equipos'],['bicis','bicis','la bici','su bici','las bicis']].forEach(([g,nom,el,su,los])=>{
+ const id=n=>M+`H-${g}-${n}`;
+ P(id(1),'ambar',std('',`Para tu taller de ${nom}`,`Recibe, cobra y avisa <em>desde el celular</em>.`,'',C(`${g}-3-orden`,400)+C(`${g}-seguimiento`,400,'b')));
+ P(id(2),'claro',std('','En vez de la nota de papel',`Recibes ${el} en <em>cuatro pasos</em>.`,'El cliente, lo que se le va a hacer y las fotos de cómo llegó.',C(`${g}-1-cliente`,400)+C(`${g}-4-fotos`,400,'b')));
+ P(id(3),'claro',std('','En vez de acordarte cuánto cobraste','Tus servicios y refacciones, <em>con el precio ya puesto</em>.','',C(`${g}-2-hoja-servicios`,400)+C(`${g}-2b-hoja-refacciones`,400,'b')));
+ P(id(4),'osc',std('','En vez de contestar «¿cómo va?»',`Tu cliente ve cómo va ${su}, <em>sin bajar ninguna app</em>.`,'',C(`${g}-seguimiento`,520)));
+ P(id(5),'osc',std('','Lo que ve tu cliente','Cuánto va costando y <em>cuánto lleva pagado</em>.','',C(`${g}-cuenta`,540)));
+ P(id(6),'ambar',cta('',`Empieza con ${los} que <em>tengas hoy adentro</em>.`,'Creas tu taller en un minuto. Sin tarjeta y sin instalar nada.'));
+});
+</script></body></html>
