@@ -84,7 +84,7 @@ Formato 1080×1350 (4:5). Publicar en este orden; la 1 queda fijada.
 > empezar: lo que no esté, lo escribes a mano ahí mismo.
 
 ### 8 · Precios — `08-precios.png`
-> Un precio por taller, no por orden. Sin comisión por lo que factures.
+> Un precio por taller, no por orden. Sin comisión por lo que cobres.
 >
 > · Prueba $0: 5 órdenes, no vence, sin tarjeta
 > · Solo $299 al mes
@@ -132,3 +132,27 @@ demás días.
 ```bash
 cd instagram/src && node render.js   # edita posts.html y vuelve a correr
 ```
+
+## Más opciones de contenido — carpeta `mas-opciones/`
+
+Las nueve primeras son todas de producto. Para que el perfil no sea sólo
+anuncio, estas son seis líneas más; cada una puede volverse serie.
+
+| Línea | Piezas | Para qué sirve | Texto sugerido |
+|---|---|---|---|
+| **A · Frases de taller** | `A1` «Así no venía rayada», `A2` «¿Y cuánto le quedé a deber?», `A3` «¿Ya quedó mi equipo?» | Que el tallerista se reconozca y lo comparta | «¿Cuál es la frase que más oyes en tu taller? 👇» |
+| **B · Antes y ahora** | `B-antes-y-ahora` | Resumir todo el producto en una imagen | «De la libreta al celular. El mismo taller, sin escribirlo dos veces.» |
+| **C · Consejos de mostrador** | `C-consejo-que-anotar` | Contenido útil que no vende; se guarda | «Guárdalo y pégalo en el mostrador. Sirve con libreta o con sistema.» |
+| **D · Y además** | `D-quien-te-debe` | Enseñar funciones que la cuadrícula inicial no toca | «Tú sólo le das enviar.» |
+| **E · Preguntas** | `E1` ¿computadora?, `E2` ¿la prueba se vence? | Quitar objeciones, una por pieza | La respuesta de la vitrina, tal cual |
+| **F · Por giro** | `F1` motos, `F2` bicis, `F3` celulares y cómputo | Que cada giro vea su trabajo; sirven para anuncios segmentados | «Si reparas motos, esto es para ti.» |
+| **G · El tablero** | `G-tablero` | Mostrar el control del taller de un vistazo | «¿Qué se te está atorando? Lo ves sin preguntarle a nadie.» |
+
+Otras series posibles, sin imagen todavía: más consejos de mostrador (cómo
+cobrar anticipos, qué hacer con equipos que nadie recoge), más funciones de
+«Y además» (registro antes de llegar, la página del taller, cuentas del mes,
+comisiones por técnico) y más preguntas (¿hace facturas?, ¿qué pasa si dejo
+de pagar?).
+
+**Mezcla recomendada por semana:** una pieza de producto, una de frases o
+consejos, y un reel grabando la pantalla.
