@@ -65,7 +65,7 @@ main > :nth-child(5){--ih:278px}
 main > :nth-child(6){--ih:847px}
 main > :nth-child(7){--ih:692px}
 main > :nth-child(8){--ih:684px}
-main > :nth-child(9){--ih:985px}
+main > :nth-child(9){--ih:1111px}
 @media(max-width:860px){
   main > :nth-child(2){--ih:1029px}
   main > :nth-child(3){--ih:701px}
@@ -74,7 +74,7 @@ main > :nth-child(9){--ih:985px}
   main > :nth-child(6){--ih:1297px}
   main > :nth-child(7){--ih:890px}
   main > :nth-child(8){--ih:2049px}
-  main > :nth-child(9){--ih:1064px}
+  main > :nth-child(9){--ih:1211px}
 }
 
 /* ── Ritmo de contraste ──────────────────────────────────────────────────
