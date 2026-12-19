@@ -133,7 +133,7 @@ consejo('C6-consejo-nadie-recoge','claro','Equipos que <em>nadie recoge</em>.',[
 consejo('C7-consejo-tres-preguntas','ambar','3 preguntas <em>al recibir</em>.',['¿Qué le pasa, y desde cuándo?','¿Ya lo revisó alguien más?','¿Para cuándo lo necesita?']);
 
 const C=(src,w,cls='')=>`<div class="tel ${cls}" style="--w:${w}px"><div><img src="capturas/${src}.webp"></div></div>`;
-[['motos','motos','la moto','su moto','las motos'],['celulares','celulares','el equipo','su celular','los equipos']].forEach(([g,nom,el,su,los])=>{
+[['motos','motos','la moto','su moto','las motos'],['celulares','celulares','el equipo','su celular','los equipos'],['bicis','bicis','la bici','su bici','las bicis']].forEach(([g,nom,el,su,los])=>{
  const id=n=>M+`H-${g}-${n}`;
  P(id(1),'ambar',std('',`Para tu taller de ${nom}`,`Recibe, cobra y avisa <em>desde el celular</em>.`,'',C(`${g}-3-orden`,400)+C(`${g}-seguimiento`,400,'b')));
  P(id(2),'claro',std('','En vez de la nota de papel',`Recibes ${el} en <em>cuatro pasos</em>.`,'El cliente, lo que se le va a hacer y las fotos de cómo llegó.',C(`${g}-1-cliente`,400)+C(`${g}-4-fotos`,400,'b')));

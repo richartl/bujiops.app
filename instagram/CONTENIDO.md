@@ -191,7 +191,7 @@ Texto sugerido: «Guárdalo y mándaselo a quien recibe en tu taller.»
 | `C6` | Equipos que nadie recoge |
 | `C7` | 3 preguntas al recibir |
 
-### Carruseles por giro, con capturas propias (12 láminas)
+### Carruseles por giro, con capturas propias (18 láminas)
 
 Hoja de muestra: `mas-opciones/_giros.png`. Las capturas son la app real con
 los datos de un taller inventado de cada giro (ver `src/capturar/LEEME.md`).
@@ -200,6 +200,7 @@ los datos de un taller inventado de cada giro (ver `src/capturar/LEEME.md`).
 |---|---|---|
 | Motos | `H-motos-1…6` | Motoservicio Del Valle · Italika FT150 G |
 | Celulares | `H-celulares-1…6` | Clínica del Celular · Samsung Galaxy A54 |
+| Bicis | `H-bicis-1…6` | Bici Taller La Rodada · Trek FX 2 Disc |
 
 Orden de cada uno: portada → recibir en cuatro pasos → lista de precios →
 lo que ve el cliente → su cuenta → llamada a crear el taller.
@@ -211,3 +212,7 @@ cómo va sin llamarte. Crea tu taller gratis: link en el perfil.»
 Texto sugerido (celulares): «Si reparas celulares y cómputo, esto es para ti
 📱 Recibes el equipo, anotas el anticipo y tu cliente ve cuánto va y cuánto
 lleva pagado. Crea tu taller gratis: link en el perfil.»
+
+Texto sugerido (bicis): «Si reparas bicis, esto es para ti 🚲 Recibes la bici
+desde el celular, con las fotos de cómo llegó, y tu cliente ve cómo va sin
+llamarte. Crea tu taller gratis: link en el perfil.»

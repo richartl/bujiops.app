@@ -4,7 +4,7 @@ Son la app real corriendo sin backend, con datos inventados (nunca de un
 taller real). Se regeneran desde el repositorio del producto:
 
 ```bash
-# Recepción (motos y celulares)
+# Recepción (motos, celulares y bicis)
 cd bujia-platform/frontend && npm ci && npx vite --port 5199
 S=/ruta/de/salida node recepcion.cjs motos      # escribe en $S/cap/
 S=/ruta/de/salida node recepcion.cjs celulares

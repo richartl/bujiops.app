@@ -1,5 +1,6 @@
 const {chromium}=require('playwright');
 const G={motos:{nom:'Rubén Cázares',tel:'5551234567',tipo:'Motocicleta',marca:'Italika',modelo:'FT150 G',srv:/Afinación mayor/,ref:/Balatas delanteras/,falla:'Frena poco adelante y le cuesta arrancar en frío.',foto:'moto-deportiva.webp'},
+ bicis:{nom:'Héctor Solís',tel:'5557654321',tipo:'Bicicleta',marca:'Trek',modelo:'FX 2 Disc',srv:/Servicio completo/,ref:/Cadena 8 velocidades/,falla:'Los cambios brincan y el freno trasero rechina.',foto:'bici-urbana.webp'},
  celulares:{nom:'Ángel Domínguez',tel:'5559876543',tipo:'Celular',marca:'Samsung',modelo:'Galaxy A54',srv:/Cambio de pantalla/,ref:/Pantalla Galaxy A54/,falla:'Se cayó: pantalla estrellada, el táctil falla abajo.',foto:'celular-1.webp'}};
 const giro=process.argv[2],g=G[giro],out=n=>`${process.env.S}/cap/${giro}-${n}.png`;
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:844},deviceScaleFactor:2});
