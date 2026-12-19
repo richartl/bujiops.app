@@ -156,3 +156,37 @@ de pagar?).
 
 **Mezcla recomendada por semana:** una pieza de producto, una de frases o
 consejos, y un reel grabando la pantalla.
+
+### Series completas: frases y consejos
+
+Hojas de muestra: `mas-opciones/_frases.png` y `mas-opciones/_consejos.png`.
+
+**Frases de taller (11).** Cada una termina en algo que el sistema ya hace.
+Texto sugerido para todas: «¿Cuál es la que más oyes en tu taller? 👇».
+
+| Pieza | Frase | Remate |
+|---|---|---|
+| `A1` | «Así no venía rayada.» | Las fotos de cómo llegó quedan en la orden |
+| `A2` | «¿Y cuánto le quedé a deber?» | El saldo se calcula solo |
+| `A3` | «¿Ya quedó mi equipo?» | Tu cliente ve cómo va desde su teléfono |
+| `A4` | «¿Cuánto me cobraste la vez pasada?» | Tus servicios, con el precio ya puesto |
+| `A5` | «Yo ya le había dado un anticipo.» | Cada abono, con su fecha y forma de pago |
+| `A6` | «Luego paso a pagarle.» | Quién te debe y desde cuándo, en una lista |
+| `A7` | «¿Dónde quedó la nota?» | Cada orden queda con su folio |
+| `A8` | «Yo le dije que era otra cosa.» | La falla, escrita con sus palabras |
+| `A9` | «¿Tiene la pieza o hay que pedirla?» | Refacciones con su existencia |
+| `A10` | «¿Y como cuánto va a ser?» | El total se ve mientras recibes |
+| `A11` | «¿A qué hora abren?» | Tu taller con su propia página |
+
+**Consejos de mostrador (7).** No venden: sirven con libreta o con sistema.
+Texto sugerido: «Guárdalo y mándaselo a quien recibe en tu taller.»
+
+| Pieza | Consejo |
+|---|---|
+| `C` | 5 cosas que anotar antes de que el cliente se vaya |
+| `C2` | 4 fotos antes de recibir cualquier equipo |
+| `C3` | Cómo dar un precio sin quedar mal |
+| `C4` | Anticipos sin pleitos |
+| `C5` | 4 pasos antes de entregar |
+| `C6` | Equipos que nadie recoge |
+| `C7` | 3 preguntas al recibir |

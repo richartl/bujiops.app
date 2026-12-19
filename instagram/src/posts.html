@@ -114,4 +114,21 @@ faq('E1-pregunta-computadora','osc','¿Necesito computadora?','Recibir un equipo
 faq('E2-pregunta-prueba-vence','ambar','¿La prueba se vence?','Son cinco órdenes y no tienen fecha: si tardas dos semanas en abrirlo, sigue ahí.');
 [['motos','Para tu taller de <em>motos</em>.'],['bicis','Para tu taller de <em>bicis</em>.'],['celulares','Para tu taller de <em>celulares y cómputo</em>.']].forEach(([g,h],i)=>P(M+`F${i+1}-giro-${g}`,['ambar','osc','claro'][i],std('','El mismo sistema, con tu trabajo',h,'Recibes, cobras y avisas desde el celular. Los estados y sus nombres los pones tú.',T(`rubro--${g}.webp`,520))));
 P(M+'G-tablero','osc',std('','El tablero','Qué está recibido, en proceso, <em>esperando pieza y listo</em>.','Con los nombres que usa tu taller.',`<div class="ven"><img src="../../img/real-tablero--bujia.webp"></div>`));
+
+[['A4-frase-cuanto-cobraste','claro','«¿Cuánto me cobraste la vez pasada?»','Tus servicios, <em>con el precio ya puesto</em>. Ya no lo buscas.'],
+ ['A5-frase-ya-di-anticipo','osc','«Yo ya le había dado un anticipo.»','Cada abono queda anotado, <em>con su fecha y su forma de pago</em>.'],
+ ['A6-frase-luego-paso','ambar','«Luego paso a pagarle.»','Quién te debe y desde cuándo, <em>en una lista</em>. Con un botón que abre WhatsApp.'],
+ ['A7-frase-la-nota','osc','«¿Dónde quedó la nota?»','Cada orden queda <em>con su folio</em>, en tu celular.'],
+ ['A8-frase-otra-falla','claro','«Yo le dije que era otra cosa.»','La falla que reporta el cliente, <em>escrita con sus palabras</em>.'],
+ ['A9-frase-tiene-la-pieza','ambar','«¿Tiene la pieza o hay que pedirla?»','Tus refacciones, <em>con su existencia</em>.'],
+ ['A10-frase-cuanto-va-a-ser','osc','«¿Y como cuánto va a ser?»','El total se ve <em>mientras recibes</em>, antes de que el cliente se vaya.'],
+ ['A11-frase-a-que-hora','claro','«¿A qué hora abren?»','Tu taller con <em>su propia página</em>: tus servicios, tu horario y cómo llegar.']
+].forEach(a=>frase(...a));
+const consejo=(id,th,h,items)=>P(M+id,th,`${cab()}<div class="k">Consejo de mostrador · Guárdalo</div><h1>${h}</h1><div class="pasos" style="gap:16px;padding-top:40px">${items.map((t,i)=>`<div class="paso ch" style="padding:${items.length>4?20:30}px 30px;font-size:38px"><i>${i+1}</i><div>${t}</div></div>`).join('')}</div>${pie()}`);
+consejo('C2-consejo-fotos','osc','4 fotos <em>antes de recibir</em> cualquier equipo.',['De frente','Por atrás','Los golpes y rayones que ya trae','El número de serie, o lo que lo identifica']);
+consejo('C3-consejo-dar-precio','ambar','Cómo dar un precio <em>sin quedar mal</em>.',['Di qué incluye y qué no','Si no sabes, di «se cotiza al abrirlo»','Avisa antes de pasarte de lo acordado','Déjalo por escrito']);
+consejo('C4-consejo-anticipos','claro','Anticipos <em>sin pleitos</em>.',['Anótalo en el momento, no al rato','Con fecha y forma de pago','Dile cuánto queda a deber','Que tu cliente también lo tenga']);
+consejo('C5-consejo-al-entregar','osc','4 pasos <em>antes de entregar</em>.',['Enséñale lo que se le hizo','Compáralo con las fotos de cómo llegó','Cobra el saldo y anótalo','Dile qué revisar la próxima vez']);
+consejo('C6-consejo-nadie-recoge','claro','Equipos que <em>nadie recoge</em>.',['Avisa el mismo día que queda listo','Vuelve a avisar, por escrito','Anota cada aviso con su fecha','Ten tu plazo a la vista en el mostrador']);
+consejo('C7-consejo-tres-preguntas','ambar','3 preguntas <em>al recibir</em>.',['¿Qué le pasa, y desde cuándo?','¿Ya lo revisó alguien más?','¿Para cuándo lo necesita?']);
 </script></body></html>
