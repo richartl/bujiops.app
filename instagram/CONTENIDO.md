@@ -190,3 +190,24 @@ Texto sugerido: «Guárdalo y mándaselo a quien recibe en tu taller.»
 | `C5` | 4 pasos antes de entregar |
 | `C6` | Equipos que nadie recoge |
 | `C7` | 3 preguntas al recibir |
+
+### Carruseles por giro, con capturas propias (12 láminas)
+
+Hoja de muestra: `mas-opciones/_giros.png`. Las capturas son la app real con
+los datos de un taller inventado de cada giro (ver `src/capturar/LEEME.md`).
+
+| Carrusel | Láminas | Taller de ejemplo |
+|---|---|---|
+| Motos | `H-motos-1…6` | Motoservicio Del Valle · Italika FT150 G |
+| Celulares | `H-celulares-1…6` | Clínica del Celular · Samsung Galaxy A54 |
+
+Orden de cada uno: portada → recibir en cuatro pasos → lista de precios →
+lo que ve el cliente → su cuenta → llamada a crear el taller.
+
+Texto sugerido (motos): «Si reparas motos, esto es para ti 🏍️ Recibes la moto
+desde el celular, eliges lo que lleva de tu lista de precios y tu cliente ve
+cómo va sin llamarte. Crea tu taller gratis: link en el perfil.»
+
+Texto sugerido (celulares): «Si reparas celulares y cómputo, esto es para ti
+📱 Recibes el equipo, anotas el anticipo y tu cliente ve cuánto va y cuánto
+lleva pagado. Crea tu taller gratis: link en el perfil.»

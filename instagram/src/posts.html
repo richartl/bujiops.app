@@ -131,4 +131,15 @@ consejo('C4-consejo-anticipos','claro','Anticipos <em>sin pleitos</em>.',['Anót
 consejo('C5-consejo-al-entregar','osc','4 pasos <em>antes de entregar</em>.',['Enséñale lo que se le hizo','Compáralo con las fotos de cómo llegó','Cobra el saldo y anótalo','Dile qué revisar la próxima vez']);
 consejo('C6-consejo-nadie-recoge','claro','Equipos que <em>nadie recoge</em>.',['Avisa el mismo día que queda listo','Vuelve a avisar, por escrito','Anota cada aviso con su fecha','Ten tu plazo a la vista en el mostrador']);
 consejo('C7-consejo-tres-preguntas','ambar','3 preguntas <em>al recibir</em>.',['¿Qué le pasa, y desde cuándo?','¿Ya lo revisó alguien más?','¿Para cuándo lo necesita?']);
+
+const C=(src,w,cls='')=>`<div class="tel ${cls}" style="--w:${w}px"><div><img src="capturas/${src}.webp"></div></div>`;
+[['motos','motos','la moto','su moto','las motos'],['celulares','celulares','el equipo','su celular','los equipos']].forEach(([g,nom,el,su,los])=>{
+ const id=n=>M+`H-${g}-${n}`;
+ P(id(1),'ambar',std('',`Para tu taller de ${nom}`,`Recibe, cobra y avisa <em>desde el celular</em>.`,'',C(`${g}-3-orden`,400)+C(`${g}-seguimiento`,400,'b')));
+ P(id(2),'claro',std('','En vez de la nota de papel',`Recibes ${el} en <em>cuatro pasos</em>.`,'El cliente, lo que se le va a hacer y las fotos de cómo llegó.',C(`${g}-1-cliente`,400)+C(`${g}-4-fotos`,400,'b')));
+ P(id(3),'claro',std('','En vez de acordarte cuánto cobraste','Tus servicios y refacciones, <em>con el precio ya puesto</em>.','',C(`${g}-2-hoja-servicios`,400)+C(`${g}-2b-hoja-refacciones`,400,'b')));
+ P(id(4),'osc',std('','En vez de contestar «¿cómo va?»',`Tu cliente ve cómo va ${su}, <em>sin bajar ninguna app</em>.`,'',C(`${g}-seguimiento`,520)));
+ P(id(5),'osc',std('','Lo que ve tu cliente','Cuánto va costando y <em>cuánto lleva pagado</em>.','',C(`${g}-cuenta`,540)));
+ P(id(6),'ambar',cta('',`Empieza con ${los} que <em>tengas hoy adentro</em>.`,'Creas tu taller en un minuto. Sin tarjeta y sin instalar nada.'));
+});
 </script></body></html>
